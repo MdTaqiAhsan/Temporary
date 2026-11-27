@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_111_t0__CO__hollow_1",
+ "surface_id": "Zn_111_t0",
+ "adsorbate": "CO",
+ "site_id": "hollow_1",
+ "x": 9.280309052232427,
+ "y": 5.477066669082964,
+ "z": 18.192351986124585,
+ "status": "ok",
+ "E_total": -52.27364204240592,
+ "converged": true,
+ "steps": 59,
+ "flags": [],
+ "n_atoms": 66,
+ "structure": "03_relax\\structures\\Zn_111_t0__CO__hollow_1.extxyz",
+ "seconds": 4.17
+}

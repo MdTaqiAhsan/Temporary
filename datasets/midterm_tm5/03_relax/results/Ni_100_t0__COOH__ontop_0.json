@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_100_t0__COOH__ontop_0",
+ "surface_id": "Ni_100_t0",
+ "adsorbate": "COOH",
+ "site_id": "ontop_0",
+ "x": 2.894620769417945e-16,
+ "y": 6.988232719455647e-16,
+ "z": 20.04451579622706,
+ "status": "ok",
+ "E_total": -359.6956051793951,
+ "converged": true,
+ "steps": 66,
+ "flags": [],
+ "n_atoms": 76,
+ "structure": "03_relax\\structures\\Ni_100_t0__COOH__ontop_0.extxyz",
+ "seconds": 6.23
+}

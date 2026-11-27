@@ -1,0 +1,19 @@
+{
+ "job_id": "Fe_111_t0__CHO__ontop_0",
+ "surface_id": "Fe_111_t0",
+ "adsorbate": "CHO",
+ "site_id": "ontop_0",
+ "x": -1.1021821192326179e-16,
+ "y": -6.363451432349443e-17,
+ "z": 21.222448213213724,
+ "status": "ok",
+ "E_total": -348.2253428282558,
+ "converged": true,
+ "steps": 117,
+ "flags": [
+  "bonds_changed"
+ ],
+ "n_atoms": 51,
+ "structure": "03_relax\\structures\\Fe_111_t0__CHO__ontop_0.extxyz",
+ "seconds": 23.31
+}

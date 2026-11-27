@@ -1,0 +1,19 @@
+{
+ "job_id": "Fe_110_t0__CO2__ontop_0",
+ "surface_id": "Fe_110_t0",
+ "adsorbate": "CO2",
+ "site_id": "ontop_0",
+ "x": -3.305948632036375,
+ "y": 2.3376586959673102,
+ "z": 16.983538620639724,
+ "status": "ok",
+ "E_total": -241.9999130505777,
+ "converged": true,
+ "steps": 94,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 35,
+ "structure": "03_relax\\structures\\Fe_110_t0__CO2__ontop_0.extxyz",
+ "seconds": 17.96
+}

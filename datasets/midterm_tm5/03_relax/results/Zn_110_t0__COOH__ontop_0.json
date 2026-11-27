@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_110_t0__COOH__ontop_0",
+ "surface_id": "Zn_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "ontop_0",
+ "x": 1.2182902550000003,
+ "y": 3.018802670125711,
+ "z": 19.44692865905284,
+ "status": "ok",
+ "E_total": -63.71838422702705,
+ "converged": true,
+ "steps": 39,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Zn_110_t0__COOH__ontop_0.extxyz",
+ "seconds": 2.84
+}

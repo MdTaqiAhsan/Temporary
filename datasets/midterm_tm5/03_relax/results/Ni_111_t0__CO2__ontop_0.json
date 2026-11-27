@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_111_t0__CO2__ontop_0",
+ "surface_id": "Ni_111_t0",
+ "adsorbate": "CO2",
+ "site_id": "ontop_0",
+ "x": 5.718193276956217e-16,
+ "y": 1.726302199343411e-16,
+ "z": 21.863764011782997,
+ "status": "ok",
+ "E_total": -472.2164101606851,
+ "converged": false,
+ "steps": 300,
+ "flags": [],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Ni_111_t0__CO2__ontop_0.extxyz",
+ "seconds": 33.86
+}

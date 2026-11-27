@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_111_t0__COOH__hollow_1",
+ "surface_id": "Ni_111_t0",
+ "adsorbate": "COOH",
+ "site_id": "hollow_1",
+ "x": 6.143248018560589,
+ "y": 4.965528256100429,
+ "z": 21.863764011782997,
+ "status": "ok",
+ "E_total": -476.2067885065813,
+ "converged": true,
+ "steps": 48,
+ "flags": [],
+ "n_atoms": 100,
+ "structure": "03_relax\\structures\\Ni_111_t0__COOH__hollow_1.extxyz",
+ "seconds": 5.49
+}

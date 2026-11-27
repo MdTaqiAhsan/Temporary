@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_100_t0__H__ontop_0",
+ "surface_id": "Fe_100_t0",
+ "adsorbate": "H",
+ "site_id": "ontop_0",
+ "x": 2.894620769417945e-16,
+ "y": 2.894620769417945e-16,
+ "z": 18.26245411896201,
+ "status": "ok",
+ "E_total": -369.58637695608235,
+ "converged": true,
+ "steps": 64,
+ "flags": [],
+ "n_atoms": 55,
+ "structure": "03_relax\\structures\\Fe_100_t0__H__ontop_0.extxyz",
+ "seconds": 13.2
+}

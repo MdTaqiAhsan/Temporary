@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_110_t0__COOH__bridge_1",
+ "surface_id": "Ni_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "bridge_1",
+ "x": 1.7375729329740133,
+ "y": 2.072301914857165e-15,
+ "z": 20.844068857537827,
+ "status": "ok",
+ "E_total": -467.9171365671963,
+ "converged": true,
+ "steps": 30,
+ "flags": [],
+ "n_atoms": 100,
+ "structure": "03_relax\\structures\\Ni_110_t0__COOH__bridge_1.extxyz",
+ "seconds": 3.31
+}

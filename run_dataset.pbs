@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N co2rr_dataset
+#PBS -q gpuq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o co2rr_dataset.log
+
+# Overnight dataset: Fe, Co (hcp), Ni, Cu, Zn - every facet up to Miller index 2, every termination
+# and site, all six C1 intermediates. Stages 1-5 of pipeline.py.
+#
+#   qsub run_dataset.pbs                              # default run directory below
+#   qsub -v RUN=datasets/my_run run_dataset.pbs       # a dataset made in the app (copy it over first)
+#
+# Resumable: if the job hits walltime, just qsub it again - finished relaxations are skipped.
+# Runs on a GPU node (gpuq, 1 GPU); for CPU-only use -q cpuq and drop :ngpus=1.
+# Split over several jobs: add  --shard 0/2  and  --shard 1/2  to the "all" line in two submissions.
+cd $PBS_O_WORKDIR
+source ~/.bashrc
+source $HOME/miniforge3/etc/profile.d/conda.sh
+conda activate co2rr
+export OMP_NUM_THREADS=8
+export HF_HUB_OFFLINE=1
+export PYTHONUNBUFFERED=1
+
+RUN=${RUN:-datasets/tm5_maxidx2}
+echo "Node: $(hostname) | run dir: $RUN | MP key set: ${MP_API_KEY:+yes}"
+[ -f "$RUN/config.json" ] || python pipeline.py init "$RUN" --max-index 2 --adsorbates all
+python pipeline.py all "$RUN"
+python pipeline.py status "$RUN"

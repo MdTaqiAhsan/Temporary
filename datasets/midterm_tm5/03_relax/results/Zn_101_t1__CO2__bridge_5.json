@@ -1,0 +1,19 @@
+{
+ "job_id": "Zn_101_t1__CO2__bridge_5",
+ "surface_id": "Zn_101_t1",
+ "adsorbate": "CO2",
+ "site_id": "bridge_5",
+ "x": 1.3071799006705809,
+ "y": 2.6593194381909444,
+ "z": 17.339481336277117,
+ "status": "ok",
+ "E_total": -60.75938691141626,
+ "converged": true,
+ "steps": 49,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 67,
+ "structure": "03_relax\\structures\\Zn_101_t1__CO2__bridge_5.extxyz",
+ "seconds": 3.31
+}

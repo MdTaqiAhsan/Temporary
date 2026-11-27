@@ -1,0 +1,23 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 0,
+  "formula": "Al3Cu147",
+  "top_layer": "Al3Cu22",
+  "reference": "Cu_111_H_Ni1_vs_pure_g8__mod",
+  "substitutions": [
+    {
+      "index": 82,
+      "element": "Al"
+    },
+    {
+      "index": 87,
+      "element": "Al"
+    },
+    {
+      "index": 92,
+      "element": "Al"
+    }
+  ]
+}

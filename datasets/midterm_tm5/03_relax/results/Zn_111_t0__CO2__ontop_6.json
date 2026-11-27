@@ -1,0 +1,19 @@
+{
+ "job_id": "Zn_111_t0__CO2__ontop_6",
+ "surface_id": "Zn_111_t0",
+ "adsorbate": "CO2",
+ "site_id": "ontop_6",
+ "x": 5.295410698993277,
+ "y": 6.357957870529404,
+ "z": 18.82109845534864,
+ "status": "ok",
+ "E_total": -60.17349902170507,
+ "converged": true,
+ "steps": 59,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 67,
+ "structure": "03_relax\\structures\\Zn_111_t0__CO2__ontop_6.extxyz",
+ "seconds": 4.25
+}

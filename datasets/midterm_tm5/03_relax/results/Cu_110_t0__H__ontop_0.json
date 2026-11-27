@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_110_t0__H__ontop_0",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "H",
+ "site_id": "ontop_0",
+ "x": 2.894620769417946e-16,
+ "y": 5.703069228865796e-16,
+ "z": 18.87497203786908,
+ "status": "ok",
+ "E_total": -296.7935643963882,
+ "converged": true,
+ "steps": 22,
+ "flags": [],
+ "n_atoms": 97,
+ "structure": "03_relax\\structures\\Cu_110_t0__H__ontop_0.extxyz",
+ "seconds": 2.41
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_110_t0__COOH__ontop_0",
+ "surface_id": "Fe_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "ontop_0",
+ "x": -3.305948632036375,
+ "y": 2.3376586959673102,
+ "z": 16.983538620639724,
+ "status": "ok",
+ "E_total": -245.7426868310864,
+ "converged": true,
+ "steps": 75,
+ "flags": [],
+ "n_atoms": 36,
+ "structure": "03_relax\\structures\\Fe_110_t0__COOH__ontop_0.extxyz",
+ "seconds": 14.36
+}

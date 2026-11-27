@@ -1,0 +1,27 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 0,
+  "formula": "Al4Cu146",
+  "top_layer": "Al4Cu21",
+  "reference": "Cu_111_pure_CO_g8",
+  "substitutions": [
+    {
+      "index": 83,
+      "element": "Al"
+    },
+    {
+      "index": 93,
+      "element": "Al"
+    },
+    {
+      "index": 81,
+      "element": "Al"
+    },
+    {
+      "index": 91,
+      "element": "Al"
+    }
+  ]
+}

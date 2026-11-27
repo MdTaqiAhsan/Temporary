@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_110_t0__slab",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "slab",
+ "site_id": "",
+ "x": null,
+ "y": null,
+ "z": null,
+ "status": "ok",
+ "E_total": -293.8178151814617,
+ "converged": true,
+ "steps": 11,
+ "flags": [],
+ "n_atoms": 96,
+ "structure": "03_relax\\structures\\Cu_110_t0__slab.extxyz",
+ "seconds": 1.28
+}

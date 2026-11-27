@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_100_t1__slab",
+ "surface_id": "Zn_100_t1",
+ "adsorbate": "slab",
+ "site_id": "",
+ "x": null,
+ "y": null,
+ "z": null,
+ "status": "ok",
+ "E_total": -35.89870367492243,
+ "converged": true,
+ "steps": 9,
+ "flags": [],
+ "n_atoms": 64,
+ "structure": "03_relax\\structures\\Zn_100_t1__slab.extxyz",
+ "seconds": 0.65
+}

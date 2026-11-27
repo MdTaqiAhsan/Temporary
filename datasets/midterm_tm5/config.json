@@ -1,0 +1,70 @@
+{
+  "materials": [
+    {
+      "label": "Fe",
+      "mp_id": "mp-13"
+    },
+    {
+      "label": "Co",
+      "mp_id": "mp-54"
+    },
+    {
+      "label": "Ni",
+      "mp_id": "mp-23"
+    },
+    {
+      "label": "Cu",
+      "mp_id": "mp-30"
+    },
+    {
+      "label": "Zn",
+      "mp_id": "mp-79"
+    }
+  ],
+  "facets": {
+    "max_index": 1,
+    "include": [],
+    "exclude": []
+  },
+  "terminations": "all",
+  "slab": {
+    "thickness": 8.0,
+    "vacuum": 15.0,
+    "min_ab": 8.0,
+    "max_atoms": 250
+  },
+  "sites": [
+    "ontop",
+    "bridge",
+    "hollow"
+  ],
+  "adsorbates": [
+    "H",
+    "OH",
+    "CO",
+    "CHO",
+    "COOH",
+    "CO2"
+  ],
+  "placement": {
+    "height": 1.8,
+    "rotation": 0.0,
+    "tilt": 0.0
+  },
+  "relax": {
+    "fmax": 0.05,
+    "steps": 300,
+    "save_traj": false
+  },
+  "model": {
+    "backend": "uma",
+    "name": "uma-s-1p1",
+    "device": null
+  },
+  "references": "oc20",
+  "kinetics": {
+    "T_C": 300.0,
+    "co2_gas": -0.43,
+    "bep": null
+  }
+}

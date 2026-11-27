@@ -1,0 +1,19 @@
+{
+ "job_id": "Cu_111_t0__CO2__hollow_1",
+ "surface_id": "Cu_111_t0",
+ "adsorbate": "CO2",
+ "site_id": "hollow_1",
+ "x": 5.059250974183435,
+ "y": 1.4604799559213382,
+ "z": 22.4543056123802,
+ "status": "ok",
+ "E_total": -321.65218486998907,
+ "converged": true,
+ "steps": 42,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Cu_111_t0__CO2__hollow_1.extxyz",
+ "seconds": 4.63
+}

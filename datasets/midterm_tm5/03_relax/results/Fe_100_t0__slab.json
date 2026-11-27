@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_100_t0__slab",
+ "surface_id": "Fe_100_t0",
+ "adsorbate": "slab",
+ "site_id": "",
+ "x": null,
+ "y": null,
+ "z": null,
+ "status": "ok",
+ "E_total": -364.10410658023596,
+ "converged": true,
+ "steps": 14,
+ "flags": [],
+ "n_atoms": 54,
+ "structure": "03_relax\\structures\\Fe_100_t0__slab.extxyz",
+ "seconds": 4.36
+}

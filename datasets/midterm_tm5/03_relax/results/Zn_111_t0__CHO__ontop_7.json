@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_111_t0__CHO__ontop_7",
+ "surface_id": "Zn_111_t0",
+ "adsorbate": "CHO",
+ "site_id": "ontop_7",
+ "x": 8.07580375797766,
+ "y": 7.238849071975835,
+ "z": 18.8446565150193,
+ "status": "ok",
+ "E_total": -55.87388589492145,
+ "converged": true,
+ "steps": 99,
+ "flags": [],
+ "n_atoms": 67,
+ "structure": "03_relax\\structures\\Zn_111_t0__CHO__ontop_7.extxyz",
+ "seconds": 7.25
+}

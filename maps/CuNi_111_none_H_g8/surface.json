@@ -1,0 +1,8 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 0,
+  "formula": "Cu150",
+  "top_layer": "Cu25"
+}

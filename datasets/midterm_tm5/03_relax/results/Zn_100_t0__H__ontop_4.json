@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_100_t0__H__ontop_4",
+ "surface_id": "Zn_100_t0",
+ "adsorbate": "H",
+ "site_id": "ontop_4",
+ "x": 0.8022811328704107,
+ "y": 9.34022528833334,
+ "z": 17.589159080573697,
+ "status": "ok",
+ "E_total": -43.87760524743942,
+ "converged": true,
+ "steps": 24,
+ "flags": [],
+ "n_atoms": 65,
+ "structure": "03_relax\\structures\\Zn_100_t0__H__ontop_4.extxyz",
+ "seconds": 1.77
+}

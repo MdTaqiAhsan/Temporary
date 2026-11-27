@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_100_t0__CO__bridge_0",
+ "surface_id": "Fe_100_t0",
+ "adsorbate": "CO",
+ "site_id": "bridge_0",
+ "x": 4.794408429349282e-15,
+ "y": 4.294553248424886,
+ "z": 18.26245411896201,
+ "status": "ok",
+ "E_total": -382.63868080024076,
+ "converged": true,
+ "steps": 50,
+ "flags": [],
+ "n_atoms": 56,
+ "structure": "03_relax\\structures\\Fe_100_t0__CO__bridge_0.extxyz",
+ "seconds": 11.62
+}

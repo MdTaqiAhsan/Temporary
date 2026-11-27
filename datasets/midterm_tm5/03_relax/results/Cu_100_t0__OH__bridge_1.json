@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_100_t0__OH__bridge_1",
+ "surface_id": "Cu_100_t0",
+ "adsorbate": "OH",
+ "site_id": "bridge_1",
+ "x": -6.324063717729288,
+ "y": 7.588876461275141,
+ "z": 20.58151102574118,
+ "status": "ok",
+ "E_total": -232.5570009412634,
+ "converged": true,
+ "steps": 25,
+ "flags": [],
+ "n_atoms": 74,
+ "structure": "03_relax\\structures\\Cu_100_t0__OH__bridge_1.extxyz",
+ "seconds": 2.41
+}

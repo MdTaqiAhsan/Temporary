@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_111_t0__COOH__hollow_0",
+ "surface_id": "Co_111_t0",
+ "adsorbate": "COOH",
+ "site_id": "hollow_0",
+ "x": 4.995234333427861,
+ "y": 4.044446690617212,
+ "z": 19.16288636805093,
+ "status": "ok",
+ "E_total": -401.7684294828597,
+ "converged": true,
+ "steps": 44,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Co_111_t0__COOH__hollow_0.extxyz",
+ "seconds": 3.8
+}

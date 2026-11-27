@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_111_t0__OH__ontop_3",
+ "surface_id": "Fe_111_t0",
+ "adsorbate": "OH",
+ "site_id": "ontop_3",
+ "x": 11.134594988469129,
+ "y": 6.428561413910106,
+ "z": 20.395961055204623,
+ "status": "ok",
+ "E_total": -339.4220379533624,
+ "converged": true,
+ "steps": 65,
+ "flags": [],
+ "n_atoms": 50,
+ "structure": "03_relax\\structures\\Fe_111_t0__OH__ontop_3.extxyz",
+ "seconds": 15.66
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_101_t1__OH__bridge_2",
+ "surface_id": "Co_101_t1",
+ "adsorbate": "OH",
+ "site_id": "bridge_2",
+ "x": 0.3013672742523028,
+ "y": 5.746565826285861,
+ "z": 20.641297714115424,
+ "status": "ok",
+ "E_total": -577.3177883552016,
+ "converged": true,
+ "steps": 103,
+ "flags": [],
+ "n_atoms": 98,
+ "structure": "03_relax\\structures\\Co_101_t1__OH__bridge_2.extxyz",
+ "seconds": 11.56
+}

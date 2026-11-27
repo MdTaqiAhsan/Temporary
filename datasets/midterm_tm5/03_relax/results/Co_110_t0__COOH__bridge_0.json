@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_110_t0__COOH__bridge_0",
+ "surface_id": "Co_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "bridge_0",
+ "x": 6.031716120000003,
+ "y": 4.281629428652433,
+ "z": 19.72199929821961,
+ "status": "ok",
+ "E_total": -403.5862616420002,
+ "converged": true,
+ "steps": 56,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Co_110_t0__COOH__bridge_0.extxyz",
+ "seconds": 10.47
+}

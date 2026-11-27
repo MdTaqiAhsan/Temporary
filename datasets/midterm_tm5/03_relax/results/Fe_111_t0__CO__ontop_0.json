@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_111_t0__CO__ontop_0",
+ "surface_id": "Fe_111_t0",
+ "adsorbate": "CO",
+ "site_id": "ontop_0",
+ "x": -1.1021821192326179e-16,
+ "y": -6.363451432349443e-17,
+ "z": 21.222448213213724,
+ "status": "ok",
+ "E_total": -343.2519984823865,
+ "converged": true,
+ "steps": 26,
+ "flags": [],
+ "n_atoms": 50,
+ "structure": "03_relax\\structures\\Fe_111_t0__CO__ontop_0.extxyz",
+ "seconds": 5.2
+}

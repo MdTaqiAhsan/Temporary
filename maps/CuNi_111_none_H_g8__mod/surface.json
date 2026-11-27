@@ -1,0 +1,35 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 0,
+  "formula": "Cu144Fe6",
+  "top_layer": "Cu19Fe6",
+  "reference": "CuNi_111_none_H_g8",
+  "substitutions": [
+    {
+      "index": 82,
+      "element": "Fe"
+    },
+    {
+      "index": 83,
+      "element": "Fe"
+    },
+    {
+      "index": 86,
+      "element": "Fe"
+    },
+    {
+      "index": 88,
+      "element": "Fe"
+    },
+    {
+      "index": 91,
+      "element": "Fe"
+    },
+    {
+      "index": 92,
+      "element": "Fe"
+    }
+  ]
+}

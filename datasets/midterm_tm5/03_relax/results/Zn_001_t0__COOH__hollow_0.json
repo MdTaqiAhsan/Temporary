@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_001_t0__COOH__hollow_0",
+ "surface_id": "Zn_001_t0",
+ "adsorbate": "COOH",
+ "site_id": "hollow_0",
+ "x": 3.921539702011733,
+ "y": 2.264102002594295,
+ "z": 20.074353825,
+ "status": "ok",
+ "E_total": -69.93167809530064,
+ "converged": true,
+ "steps": 85,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Zn_001_t0__COOH__hollow_0.extxyz",
+ "seconds": 6.11
+}

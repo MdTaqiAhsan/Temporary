@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_110_t0__CO__bridge_1",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "CO",
+ "site_id": "bridge_1",
+ "x": 8.94357667892437,
+ "y": 2.529625487091712,
+ "z": 18.874972037869085,
+ "status": "ok",
+ "E_total": -308.50511371266185,
+ "converged": true,
+ "steps": 23,
+ "flags": [],
+ "n_atoms": 98,
+ "structure": "03_relax\\structures\\Cu_110_t0__CO__bridge_1.extxyz",
+ "seconds": 2.59
+}

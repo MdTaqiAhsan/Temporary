@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_100_t0__COOH__bridge_2",
+ "surface_id": "Zn_100_t0",
+ "adsorbate": "COOH",
+ "site_id": "bridge_2",
+ "x": 9.926777067831678,
+ "y": 2.030483758333335,
+ "z": 18.319984077235365,
+ "status": "ok",
+ "E_total": -66.05557480892365,
+ "converged": true,
+ "steps": 77,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Zn_100_t0__COOH__bridge_2.extxyz",
+ "seconds": 5.23
+}

@@ -1,0 +1,19 @@
+{
+ "job_id": "Cu_110_t0__CO2__bridge_1",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "CO2",
+ "site_id": "bridge_1",
+ "x": 8.94357667892437,
+ "y": 2.529625487091712,
+ "z": 18.874972037869085,
+ "status": "ok",
+ "E_total": -316.22270307137114,
+ "converged": true,
+ "steps": 47,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Cu_110_t0__CO2__bridge_1.extxyz",
+ "seconds": 5.09
+}

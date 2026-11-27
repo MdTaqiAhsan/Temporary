@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_111_t0__OH__hollow_0",
+ "surface_id": "Zn_111_t0",
+ "adsorbate": "OH",
+ "site_id": "hollow_0",
+ "x": 1.8051182774464969,
+ "y": 3.0860762651569225,
+ "z": 19.332054626219435,
+ "status": "ok",
+ "E_total": -48.66204884492179,
+ "converged": true,
+ "steps": 128,
+ "flags": [],
+ "n_atoms": 66,
+ "structure": "03_relax\\structures\\Zn_111_t0__OH__hollow_0.extxyz",
+ "seconds": 8.88
+}

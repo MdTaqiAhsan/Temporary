@@ -1,0 +1,82 @@
+
+===== 2026-11-10 15:56:20  python energy_map.py C:\Users\taqio\OneDrive\Desktop\Mini Project\maps\CuNi_111_none_H_g8
+Retrieving SummaryDoc documents:   0%|          | 0/8 [00:00<?, ?it/s]Retrieving SummaryDoc documents: 100%|██████████| 8/8 [00:00<?, ?it/s]
+[MP] Cu: using mp-30 (E_hull = 0.000 eV/atom)
+[surface] Cu(111) from mp-30: 150 atoms, top layer Cu25, cell 12.6 x 12.6 A
+[map] 64 grid points, 0 done, 64 to run
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\taqio\AppData\Local\NVIDIA\warp\Cache\1.18.0
+W1110 14:26:52.181000 23660 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[UMA] loading uma-s-1p1 on cuda (task = oc20, compile = False, backend = general)
+WARNING:root:If 'dataset_list' is provided in the config, the code assumes that each dataset maps to itself. Please use 'dataset_mapping' as 'dataset_list' is deprecated and will be removed in the future.
+[map] clean slab relaxed: E = -467.608 eV (10 steps)
+[map] 1/64 (0,0) E_ads = -0.029 eV, 5 steps (1s, ETA 1.3 min)
+[map] 2/64 (0,1) E_ads = +0.335 eV, 5 steps (1s, ETA 1.3 min)
+[map] 3/64 (0,2) E_ads = +0.188 eV, 5 steps (1s, ETA 1.3 min)
+[map] 4/64 (0,3) E_ads = +0.107 eV, 6 steps (1s, ETA 1.3 min)
+[map] 5/64 (0,4) E_ads = +0.350 eV, 4 steps (1s, ETA 1.2 min)
+[map] 6/64 (0,5) E_ads = +0.026 eV, 6 steps (1s, ETA 1.3 min)
+[map] 7/64 (0,6) E_ads = +0.254 eV, 6 steps (1s, ETA 1.3 min)
+[map] 8/64 (0,7) E_ads = +0.304 eV, 5 steps (1s, ETA 1.2 min)
+[map] 9/64 (1,0) E_ads = +0.335 eV, 5 steps (1s, ETA 1.2 min)
+[map] 10/64 (1,1) E_ads = +0.459 eV, 5 steps (1s, ETA 1.2 min)
+[map] 11/64 (1,2) E_ads = +0.076 eV, 6 steps (1s, ETA 1.1 min)
+[map] 12/64 (1,3) E_ads = +0.435 eV, 5 steps (1s, ETA 1.1 min)
+[map] 13/64 (1,4) E_ads = +0.395 eV, 5 steps (1s, ETA 1.1 min)
+[map] 14/64 (1,5) E_ads = +0.154 eV, 4 steps (1s, ETA 1.1 min)
+[map] 15/64 (1,6) E_ads = +0.470 eV, 5 steps (1s, ETA 1.0 min)
+[map] 16/64 (1,7) E_ads = +0.252 eV, 6 steps (1s, ETA 1.0 min)
+[map] 17/64 (2,0) E_ads = +0.188 eV, 5 steps (1s, ETA 1.0 min)
+[map] 18/64 (2,1) E_ads = +0.076 eV, 6 steps (1s, ETA 1.0 min)
+[map] 19/64 (2,2) E_ads = +0.044 eV, 6 steps (1s, ETA 1.0 min)
+[map] 20/64 (2,3) E_ads = +0.204 eV, 6 steps (1s, ETA 0.9 min)
+[map] 21/64 (2,4) E_ads = +0.026 eV, 6 steps (2s, ETA 0.9 min)
+[map] 22/64 (2,5) E_ads = +0.117 eV, 6 steps (1s, ETA 0.9 min)
+[map] 23/64 (2,6) E_ads = +0.157 eV, 4 steps (1s, ETA 0.9 min)
+[map] 24/64 (2,7) E_ads = +0.018 eV, 6 steps (1s, ETA 0.9 min)
+[map] 25/64 (3,0) E_ads = +0.107 eV, 6 steps (1s, ETA 0.8 min)
+[map] 26/64 (3,1) E_ads = +0.435 eV, 5 steps (1s, ETA 0.8 min)
+[map] 27/64 (3,2) E_ads = +0.204 eV, 6 steps (1s, ETA 0.8 min)
+[map] 28/64 (3,3) E_ads = +0.289 eV, 5 steps (1s, ETA 0.8 min)
+[map] 29/64 (3,4) E_ads = +0.423 eV, 5 steps (1s, ETA 0.8 min)
+[map] 30/64 (3,5) E_ads = +0.032 eV, 6 steps (1s, ETA 0.7 min)
+[map] 31/64 (3,6) E_ads = +0.396 eV, 5 steps (1s, ETA 0.7 min)
+[map] 32/64 (3,7) E_ads = +0.352 eV, 4 steps (1s, ETA 0.7 min)
+[map] 33/64 (4,0) E_ads = +0.350 eV, 4 steps (1s, ETA 0.7 min)
+[map] 34/64 (4,1) E_ads = +0.395 eV, 5 steps (2s, ETA 0.7 min)
+[map] 35/64 (4,2) E_ads = +0.025 eV, 6 steps (3s, ETA 0.7 min)
+[map] 36/64 (4,3) E_ads = +0.423 eV, 5 steps (2s, ETA 0.6 min)
+[map] 37/64 (4,4) E_ads = +0.285 eV, 5 steps (2s, ETA 0.6 min)
+[map] 38/64 (4,5) E_ads = +0.199 eV, 6 steps (3s, ETA 0.6 min)
+[map] 39/64 (4,6) E_ads = +0.436 eV, 5 steps (3s, ETA 0.6 min)
+[map] 40/64 (4,7) E_ads = +0.101 eV, 6 steps (3s, ETA 0.6 min)
+[map] 41/64 (5,0) E_ads = +0.026 eV, 6 steps (3s, ETA 0.6 min)
+[map] 42/64 (5,1) E_ads = +0.154 eV, 4 steps (2s, ETA 0.6 min)
+[map] 43/64 (5,2) E_ads = +0.117 eV, 6 steps (3s, ETA 0.6 min)
+[map] 44/64 (5,3) E_ads = +0.032 eV, 6 steps (3s, ETA 0.5 min)
+[map] 45/64 (5,4) E_ads = +0.199 eV, 6 steps (3s, ETA 0.5 min)
+[map] 46/64 (5,5) E_ads = +0.049 eV, 6 steps (3s, ETA 0.5 min)
+[map] 47/64 (5,6) E_ads = +0.079 eV, 6 steps (3s, ETA 0.5 min)
+[map] 48/64 (5,7) E_ads = +0.184 eV, 5 steps (3s, ETA 0.5 min)
+[map] 49/64 (6,0) E_ads = +0.254 eV, 6 steps (3s, ETA 0.4 min)
+[map] 50/64 (6,1) E_ads = +0.470 eV, 5 steps (3s, ETA 0.4 min)
+[map] 51/64 (6,2) E_ads = +0.157 eV, 4 steps (2s, ETA 0.4 min)
+[map] 52/64 (6,3) E_ads = +0.396 eV, 5 steps (3s, ETA 0.4 min)
+[map] 53/64 (6,4) E_ads = +0.436 eV, 5 steps (3s, ETA 0.3 min)
+[map] 54/64 (6,5) E_ads = +0.079 eV, 6 steps (3s, ETA 0.3 min)
+[map] 55/64 (6,6) E_ads = +0.459 eV, 5 steps (3s, ETA 0.3 min)
+[map] 56/64 (6,7) E_ads = +0.336 eV, 5 steps (3s, ETA 0.2 min)
+[map] 57/64 (7,0) E_ads = +0.303 eV, 5 steps (3s, ETA 0.2 min)
+[map] 58/64 (7,1) E_ads = +0.252 eV, 6 steps (3s, ETA 0.2 min)
+[map] 59/64 (7,2) E_ads = +0.018 eV, 6 steps (3s, ETA 0.2 min)
+[map] 60/64 (7,3) E_ads = +0.352 eV, 4 steps (2s, ETA 0.1 min)
+[map] 61/64 (7,4) E_ads = +0.101 eV, 6 steps (3s, ETA 0.1 min)
+[map] 62/64 (7,5) E_ads = +0.184 eV, 5 steps (2s, ETA 0.1 min)
+[map] 63/64 (7,6) E_ads = +0.336 eV, 5 steps (2s, ETA 0.0 min)
+[map] 64/64 (7,7) E_ads = -0.037 eV, 5 steps (2s, ETA 0.0 min)
+[map] done -> C:\Users\taqio\OneDrive\Desktop\Mini Project\maps\CuNi_111_none_H_g8/points.csv, map.html, map.png

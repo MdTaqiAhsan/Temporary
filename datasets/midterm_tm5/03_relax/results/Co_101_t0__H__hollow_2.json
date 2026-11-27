@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_101_t0__H__hollow_2",
+ "surface_id": "Co_101_t0",
+ "adsorbate": "H",
+ "site_id": "hollow_2",
+ "x": 7.979736248305517,
+ "y": 0.4324660446611214,
+ "z": 19.46274131941569,
+ "status": "ok",
+ "E_total": -578.0042802879896,
+ "converged": true,
+ "steps": 22,
+ "flags": [],
+ "n_atoms": 97,
+ "structure": "03_relax\\structures\\Co_101_t0__H__hollow_2.extxyz",
+ "seconds": 2.63
+}

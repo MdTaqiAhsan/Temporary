@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_100_t1__CO__bridge_1",
+ "surface_id": "Co_100_t1",
+ "adsorbate": "CO",
+ "site_id": "bridge_1",
+ "x": 3.089999879003392,
+ "y": 3.015858060000002,
+ "z": 18.569715262222037,
+ "status": "ok",
+ "E_total": -386.1894560764225,
+ "converged": true,
+ "steps": 22,
+ "flags": [],
+ "n_atoms": 66,
+ "structure": "03_relax\\structures\\Co_100_t1__CO__bridge_1.extxyz",
+ "seconds": 4.88
+}

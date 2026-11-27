@@ -1,0 +1,88 @@
+
+===== 2026-11-22 22:39:45  python reaction_network.py all C:\Users\taqio\OneDrive\Desktop\Mini Project\reaction_runs\Cu111
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\taqio\AppData\Local\NVIDIA\warp\Cache\1.18.0
+W1122 22:39:57.164000 33396 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[UMA] loading uma-s-1p1 on cuda (task = oc20, compile = False, backend = general)
+WARNING:root:If 'dataset_list' is provided in the config, the code assumes that each dataset maps to itself. Please use 'dataset_mapping' as 'dataset_list' is deprecated and will be removed in the future.
+[2 species] best sites: H@hollow-fcc-CuCuCu -0.04, H2@hollow-hcp-CuCuCu -0.01, O@hollow-fcc-CuCuCu +1.12, OH@hollow-fcc-CuCuCu +0.43, H2O@hollow-hcp-CuCuCu -0.02, CO2@hollow-fcc-CuCuCu -0.68, CO@hollow-fcc-CuCuCu -0.44, COOH@hollow-hcp-CuCuCu +0.15, HCOO@bridge-CuCu -0.67, HCOOH@ontop-Cu -0.69, H2COOH@bridge-CuCu -0.43, HCO@ontop-Cu +0.25, H2CO@bridge-CuCu -0.43, H3CO@hollow-fcc-CuCuCu -1.14, CH3OH@ontop-Cu -1.57, CH3@hollow-fcc-CuCuCu -1.47, CH4@hollow-hcp-CuCuCu -2.82
+[3 neb] R7   c1 (hollow-hcp): Ea = 4.617 eV, dE = +0.183 eV, NOT converged (560 steps, 206s)
+[3 neb] R7   c2 (hollow-hcp): Ea = 5.436 eV, dE = +0.182 eV, NOT converged (600 steps, 160s)
+[3 neb] R8   c0 (hollow-hcp): Ea = 0.814 eV, dE = +0.415 eV, converged (265 steps, 93s)
+[3 neb] R8   c1 (hollow-hcp): Ea = 1.131 eV, dE = +0.493 eV, NOT converged (464 steps, 184s)
+[3 neb] R8   c2 (hollow-hcp): Ea = 0.853 eV, dE = +0.494 eV, converged (235 steps, 79s)
+[3 neb] R10  c0 (hollow-hcp): Ea = 0.348 eV, dE = -0.643 eV, NOT converged (474 steps, 185s)
+[3 neb] R10  c1 (hollow-fcc): Ea = 0.198 eV, dE = -0.623 eV, converged (291 steps, 111s)
+[3 neb] R10  c2 (hollow-fcc): Ea = 0.235 eV, dE = -0.679 eV, converged (202 steps, 79s)
+[3 neb] R11  c0 (hollow-hcp): Ea = 5.490 eV, dE = -0.675 eV, NOT converged (584 steps, 203s)
+[3 neb] R11  c1 (hollow-hcp): Ea = 0.199 eV, dE = -0.666 eV, converged (244 steps, 69s)
+[3 neb] R11  c2 (hollow-hcp): Ea = 0.126 eV, dE = -0.667 eV, converged (355 steps, 101s)
+[3 neb] R12  c0 (hollow-fcc): Ea = 0.000 eV, dE = -0.439 eV, converged (391 steps, 158s)
+[3 neb] R12  c1 (hollow-hcp): Ea = 1.416 eV, dE = -0.401 eV, NOT converged (586 steps, 209s)
+[3 neb] R12  c2 (hollow-fcc): Ea = 1.459 eV, dE = -0.440 eV, NOT converged (450 steps, 179s)
+[3 neb] R13  c0 (hollow-hcp): Ea = 2.433 eV, dE = +0.823 eV, NOT converged (390 steps, 161s)
+[3 neb] R13  c1 (hollow-hcp): Ea = 2.626 eV, dE = +0.823 eV, NOT converged (390 steps, 161s)
+[3 neb] R13  c2 (hollow-hcp): Ea = 2.493 eV, dE = +0.823 eV, NOT converged (390 steps, 161s)
+[3 neb] R14  c0 (hollow-fcc): Ea = 0.194 eV, dE = -1.310 eV, converged (230 steps, 61s)
+[3 neb] R14  c1 (hollow-fcc): Ea = 0.215 eV, dE = -1.310 eV, converged (239 steps, 64s)
+[3 neb] R14  c2 (hollow-fcc): Ea = 0.203 eV, dE = -1.310 eV, converged (226 steps, 61s)
+[3 neb] R15  c0 (hollow-hcp): Ea = 1.253 eV, dE = -0.674 eV, converged (142 steps, 45s)
+[3 neb] R15  c1 (hollow-hcp): Ea = 1.253 eV, dE = -0.674 eV, converged (142 steps, 45s)
+[3 neb] R15  c2 (hollow-hcp): Ea = 1.253 eV, dE = -0.674 eV, converged (142 steps, 45s)
+[3 neb] 48 configurations, 48 with a band, over 16 steps -> neb.csv
+[4 kinetics] T = 573 K | 16/16 surface steps with NEB barriers | fastest route per product: CO 3.10 eV (CO via COOH), HCOOH 3.10 eV (HCOOH via HCOO), H2CO 3.17 eV (H2CO via HCOOH), CH3OH 3.43 eV (CH3OH via CO), CH4 3.89 eV (CH4 via HCOOH)
+
+===== 2026-11-22 23:28:22  python reaction_network.py all C:\Users\taqio\OneDrive\Desktop\Mini Project\reaction_runs\Cu111
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\taqio\AppData\Local\NVIDIA\warp\Cache\1.18.0
+W1122 23:28:32.302000 33164 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[UMA] loading uma-s-1p1 on cuda (task = oc20, compile = False, backend = general)
+WARNING:root:If 'dataset_list' is provided in the config, the code assumes that each dataset maps to itself. Please use 'dataset_mapping' as 'dataset_list' is deprecated and will be removed in the future.
+[2 species] best sites: H@hollow-fcc-CuCuCu -0.04, H2@hollow-hcp-CuCuCu -0.01, O@hollow-fcc-CuCuCu +1.12, OH@hollow-fcc-CuCuCu +0.43, H2O@hollow-hcp-CuCuCu -0.02, CO2@hollow-fcc-CuCuCu -0.68, CO@hollow-fcc-CuCuCu -0.44, COOH@hollow-hcp-CuCuCu +0.15, HCOO@bridge-CuCu -0.67, HCOOH@ontop-Cu -0.69, H2COOH@bridge-CuCu -0.43, HCO@ontop-Cu +0.25, H2CO@bridge-CuCu -0.43, H3CO@hollow-fcc-CuCuCu -1.14, CH3OH@ontop-Cu -1.57, CH3@hollow-fcc-CuCuCu -1.47, CH4@hollow-hcp-CuCuCu -2.82
+[3 neb] R1   c0 (hollow-hcp): Ea = 0.801 eV, dE = -0.045 eV, converged (136 steps, 62s)
+[3 neb] R1   c1 (hollow-fcc): Ea = 0.968 eV, dE = -0.097 eV, converged (84 steps, 40s)
+[3 neb] R1   c2 (hollow-hcp): Ea = 1.389 eV, dE = -0.046 eV, NOT converged (418 steps, 181s)
+[3 neb] R2   c0 (hollow-fcc): Ea = 0.942 eV, dE = +0.066 eV, NOT converged (450 steps, 556s)
+
+===== 2026-11-22 23:48:21  python reaction_network.py all C:\Users\taqio\OneDrive\Desktop\Mini Project\reaction_runs\Cu111
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\taqio\AppData\Local\NVIDIA\warp\Cache\1.18.0
+W1122 23:48:31.434000 19252 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[UMA] loading uma-s-1p1 on cuda (task = oc20, compile = False, backend = general)
+WARNING:root:If 'dataset_list' is provided in the config, the code assumes that each dataset maps to itself. Please use 'dataset_mapping' as 'dataset_list' is deprecated and will be removed in the future.
+[2 species] best sites: H@hollow-fcc-CuCuCu -0.04, H2@hollow-hcp-CuCuCu -0.01, O@hollow-fcc-CuCuCu +1.12, OH@hollow-fcc-CuCuCu +0.43, H2O@hollow-hcp-CuCuCu -0.02, CO2@hollow-fcc-CuCuCu -0.68, CO@hollow-fcc-CuCuCu -0.44, COOH@hollow-hcp-CuCuCu +0.15, HCOO@bridge-CuCu -0.67, HCOOH@ontop-Cu -0.69, H2COOH@bridge-CuCu -0.43, HCO@ontop-Cu +0.25, H2CO@bridge-CuCu -0.43, H3CO@hollow-fcc-CuCuCu -1.14, CH3OH@ontop-Cu -1.57, CH3@hollow-fcc-CuCuCu -1.47, CH4@hollow-hcp-CuCuCu -2.82
+[3 neb] R2   c1 (hollow-hcp): Ea = 0.911 eV, dE = +0.060 eV, NOT converged (450 steps, 204s)
+[3 neb] R2   c2 (hollow-hcp): Ea = 0.983 eV, dE = +0.061 eV, NOT converged (418 steps, 189s)
+[3 neb] R3   c0 (hollow-hcp): Ea = 3.354 eV, dE = +0.878 eV, NOT converged (450 steps, 203s)
+[3 neb] R3   c1 (hollow-hcp): Ea = 1.280 eV, dE = +0.878 eV, NOT converged (450 steps, 178s)
+[3 neb] R3   c2 (hollow-hcp): Ea = 3.423 eV, dE = +0.877 eV, NOT converged (450 steps, 159s)
+[3 neb] R6   c1 (hollow-fcc): Ea = 0.553 eV, dE = -1.865 eV, converged (388 steps, 140s)
+[3 neb] R7   c0 (hollow-hcp): Ea = 0.762 eV, dE = +0.186 eV, NOT converged (450 steps, 165s)
+[3 neb] R7   c1 (hollow-hcp): Ea = 4.617 eV, dE = +0.183 eV, NOT converged (430 steps, 158s)
+[3 neb] R7   c2 (hollow-hcp): Ea = 3.044 eV, dE = +0.181 eV, NOT converged (450 steps, 164s)
+[3 neb] R8   c0 (hollow-hcp): Ea = 0.596 eV, dE = +0.401 eV, converged (164 steps, 65s)
+[3 neb] R8   c1 (hollow-hcp): Ea = 7.597 eV, dE = +0.493 eV, NOT converged (382 steps, 142s)
+[3 neb] R8   c2 (hollow-hcp): Ea = 0.853 eV, dE = +0.493 eV, converged (149 steps, 58s)
+[3 neb] R10  c0 (hollow-hcp): Ea = 0.346 eV, dE = -0.643 eV, NOT converged (387 steps, 140s)
+[3 neb] R10  c1 (hollow-fcc): Ea = 0.199 eV, dE = -0.623 eV, converged (230 steps, 86s)
+[3 neb] R10  c2 (hollow-fcc): Ea = 0.235 eV, dE = -0.679 eV, converged (146 steps, 55s)
+[3 neb] R11  c0 (hollow-hcp): Ea = 5.490 eV, dE = -0.675 eV, NOT converged (442 steps, 159s)
+[3 neb] R11  c1 (hollow-hcp): Ea = 0.199 eV, dE = -0.666 eV, converged (138 steps, 51s)
+[3 neb] R11  c2 (hollow-hcp): Ea = 0.126 eV, dE = -0.667 eV, converged (209 steps, 77s)
+[3 neb] 48 configurations, 48 with a band, over 16 steps -> neb.csv
+[4 kinetics] T = 573 K | 16/16 surface steps with NEB barriers | fastest route per product: HCOOH 0.91 eV (HCOOH via HCOO), H2CO 0.96 eV (H2CO via HCOOH), CH3OH 1.13 eV (CH3OH via HCOOH), CO 1.29 eV (CO via COOH), CH4 2.43 eV (CH4 via HCOOH)

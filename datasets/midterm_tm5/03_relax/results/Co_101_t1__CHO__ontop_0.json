@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_101_t1__CHO__ontop_0",
+ "surface_id": "Co_101_t1",
+ "adsorbate": "CHO",
+ "site_id": "ontop_0",
+ "x": -0.3176394757816962,
+ "y": 3.469094491303827,
+ "z": 20.63417239757315,
+ "status": "ok",
+ "E_total": -585.7840450340981,
+ "converged": true,
+ "steps": 48,
+ "flags": [],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Co_101_t1__CHO__ontop_0.extxyz",
+ "seconds": 5.43
+}

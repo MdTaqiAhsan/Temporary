@@ -1,0 +1,17 @@
+{
+ "source": "mp-30",
+ "n_terminations": 1,
+ "n_atoms": 36,
+ "n_doped": 0,
+ "formula": "Cu36",
+ "top_layer": "Cu9",
+ "layers": 4,
+ "E_slab": -110.05463085118924,
+ "converged": true,
+ "steps": 6,
+ "cell": [
+  7.588876461275147,
+  7.588876461275144,
+  24.785166734856237
+ ]
+}

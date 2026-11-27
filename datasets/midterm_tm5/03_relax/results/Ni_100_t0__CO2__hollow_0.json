@@ -1,0 +1,19 @@
+{
+ "job_id": "Ni_100_t0__CO2__hollow_0",
+ "surface_id": "Ni_100_t0",
+ "adsorbate": "CO2",
+ "site_id": "hollow_0",
+ "x": -1.2286496037121235,
+ "y": 3.685948811136356,
+ "z": 20.04451579622706,
+ "status": "ok",
+ "E_total": -356.06733111499034,
+ "converged": true,
+ "steps": 38,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 75,
+ "structure": "03_relax\\structures\\Ni_100_t0__CO2__hollow_0.extxyz",
+ "seconds": 3.5
+}

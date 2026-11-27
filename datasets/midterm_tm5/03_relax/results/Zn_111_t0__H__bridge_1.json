@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_111_t0__H__bridge_1",
+ "surface_id": "Zn_111_t0",
+ "adsorbate": "H",
+ "site_id": "bridge_1",
+ "x": 2.041751398300631,
+ "y": 3.8830730664655984,
+ "z": 19.15388321603894,
+ "status": "ok",
+ "E_total": -41.06361781701607,
+ "converged": true,
+ "steps": 36,
+ "flags": [],
+ "n_atoms": 65,
+ "structure": "03_relax\\structures\\Zn_111_t0__H__bridge_1.extxyz",
+ "seconds": 2.52
+}

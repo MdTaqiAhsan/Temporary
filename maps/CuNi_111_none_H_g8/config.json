@@ -1,0 +1,29 @@
+{
+  "host": "Cu",
+  "mp_id": null,
+  "bulk_file": null,
+  "facet": "111",
+  "termination": 0,
+  "thickness": 7.0,
+  "vacuum": 15.0,
+  "min_ab": 12.0,
+  "dopant": "Ni",
+  "pattern": "none",
+  "fraction": 0.0,
+  "layers": 1,
+  "seed": 0,
+  "adsorbate": "H",
+  "rotation": 0.0,
+  "tilt": 0.0,
+  "height": "auto",
+  "grid": 8,
+  "freeze_slab": true,
+  "fmax": 0.05,
+  "steps": 200,
+  "model": {
+    "backend": "uma",
+    "name": "uma-s-1p1",
+    "device": null
+  },
+  "references": "oc20"
+}

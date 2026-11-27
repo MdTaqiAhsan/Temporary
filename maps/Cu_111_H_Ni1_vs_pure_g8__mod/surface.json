@@ -1,0 +1,15 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 0,
+  "formula": "AgCu149",
+  "top_layer": "Ag1Cu24",
+  "reference": "Cu_111_H_Ni1_vs_pure_g8",
+  "substitutions": [
+    {
+      "index": 92,
+      "element": "Ag"
+    }
+  ]
+}

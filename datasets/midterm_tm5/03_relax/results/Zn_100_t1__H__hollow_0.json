@@ -1,0 +1,19 @@
+{
+ "job_id": "Zn_100_t1__H__hollow_0",
+ "surface_id": "Zn_100_t1",
+ "adsorbate": "H",
+ "site_id": "hollow_0",
+ "x": 1.408822770165534,
+ "y": 1.218290255,
+ "z": 18.50269032640077,
+ "status": "ok",
+ "E_total": -38.92448998682977,
+ "converged": true,
+ "steps": 42,
+ "flags": [
+  "sank_into_surface"
+ ],
+ "n_atoms": 65,
+ "structure": "03_relax\\structures\\Zn_100_t1__H__hollow_0.extxyz",
+ "seconds": 2.98
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_111_t0__CHO__hollow_1",
+ "surface_id": "Cu_111_t0",
+ "adsorbate": "CHO",
+ "site_id": "hollow_1",
+ "x": 5.059250974183435,
+ "y": 1.4604799559213382,
+ "z": 22.4543056123802,
+ "status": "ok",
+ "E_total": -317.00258100178746,
+ "converged": true,
+ "steps": 73,
+ "flags": [],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Cu_111_t0__CHO__hollow_1.extxyz",
+ "seconds": 8.19
+}

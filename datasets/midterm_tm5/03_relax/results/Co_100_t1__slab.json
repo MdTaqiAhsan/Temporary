@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_100_t1__slab",
+ "surface_id": "Co_100_t1",
+ "adsorbate": "slab",
+ "site_id": "",
+ "x": null,
+ "y": null,
+ "z": null,
+ "status": "ok",
+ "E_total": -369.7378875634622,
+ "converged": true,
+ "steps": 11,
+ "flags": [],
+ "n_atoms": 64,
+ "structure": "03_relax\\structures\\Co_100_t1__slab.extxyz",
+ "seconds": 2.56
+}

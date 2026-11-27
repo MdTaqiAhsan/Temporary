@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_110_t0__slab",
+ "surface_id": "Ni_110_t0",
+ "adsorbate": "slab",
+ "site_id": "",
+ "x": null,
+ "y": null,
+ "z": null,
+ "status": "ok",
+ "E_total": -441.68561087334615,
+ "converged": true,
+ "steps": 11,
+ "flags": [],
+ "n_atoms": 96,
+ "structure": "03_relax\\structures\\Ni_110_t0__slab.extxyz",
+ "seconds": 1.33
+}

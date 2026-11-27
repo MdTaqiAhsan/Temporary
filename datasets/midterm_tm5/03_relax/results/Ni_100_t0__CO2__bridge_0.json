@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_100_t0__CO2__bridge_0",
+ "surface_id": "Ni_100_t0",
+ "adsorbate": "CO2",
+ "site_id": "bridge_0",
+ "x": -5.927786860959082e-15,
+ "y": 3.685948811136356,
+ "z": 20.04451579622706,
+ "status": "ok",
+ "E_total": -355.40001559912645,
+ "converged": true,
+ "steps": 16,
+ "flags": [],
+ "n_atoms": 75,
+ "structure": "03_relax\\structures\\Ni_100_t0__CO2__bridge_0.extxyz",
+ "seconds": 1.61
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_100_t0__H__bridge_1",
+ "surface_id": "Ni_100_t0",
+ "adsorbate": "H",
+ "site_id": "bridge_1",
+ "x": -1.2286496037121215,
+ "y": 2.457299207424236,
+ "z": 20.04451579622706,
+ "status": "ok",
+ "E_total": -337.5248292420544,
+ "converged": true,
+ "steps": 21,
+ "flags": [],
+ "n_atoms": 73,
+ "structure": "03_relax\\structures\\Ni_100_t0__H__bridge_1.extxyz",
+ "seconds": 1.92
+}

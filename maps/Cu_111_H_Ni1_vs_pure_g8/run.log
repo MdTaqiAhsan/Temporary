@@ -1,0 +1,22 @@
+
+===== 2026-11-22 19:55:28  python energy_map.py C:\Users\taqio\OneDrive\Desktop\Mini Project\maps\Cu_111_H_Ni1_vs_pure_g8 --reference C:\Users\taqio\OneDrive\Desktop\Mini Project\maps\CuNi_111_none_H_g8 --substitute 92:Ni
+[surface] derived from CuNi_111_none_H_g8: #92 -> Ni
+[map] 64 grid points, 0 done, 64 to run
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Laptop GPU" (8 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\taqio\AppData\Local\NVIDIA\warp\Cache\1.18.0
+W1122 19:55:55.304000 35836 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[UMA] loading uma-s-1p1 on cuda (task = oc20, compile = False, backend = general)
+WARNING:root:If 'dataset_list' is provided in the config, the code assumes that each dataset maps to itself. Please use 'dataset_mapping' as 'dataset_list' is deprecated and will be removed in the future.
+[map] clean slab relaxed: E = -469.156 eV (15 steps)
+[map] 1/64 (0,0) E_ads = -0.032 eV, 5 steps (2s, ETA 2.2 min)
+[map] 2/64 (0,1) E_ads = +0.333 eV, 5 steps (2s, ETA 2.2 min)
+[map] 3/64 (0,2) E_ads = +0.184 eV, 5 steps (2s, ETA 2.2 min)
+[map] 4/64 (0,3) E_ads = +0.099 eV, 6 steps (2s, ETA 2.2 min)
+[map] 5/64 (0,4) E_ads = +0.346 eV, 5 steps (2s, ETA 2.2 min)
+[map] 6/64 (0,5) E_ads = +0.025 eV, 6 steps (2s, ETA 2.2 min)
+[map] 7/64 (0,6) E_ads = +0.249 eV, 6 steps (2s, ETA 2.2 min)

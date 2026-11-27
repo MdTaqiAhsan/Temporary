@@ -31,14 +31,14 @@ import os
 import re
 
 import numpy as np
-from ase import Atoms
-from ase.constraints import FixAtoms
+from ase import Atoms #Adsorbates
+from ase.constraints import FixAtoms #Surface
 from ase.data import covalent_radii, atomic_numbers
-from ase.io import write
+from ase.io import write #saves atomic structure to a file
 from ase.optimize import LBFGS
-from pymatgen.analysis.adsorption import AdsorbateSiteFinder
-from pymatgen.core import Molecule, Structure
-from pymatgen.core.surface import SlabGenerator
+from pymatgen.analysis.adsorption import AdsorbateSiteFinder #finds the sites on surface slabs
+from pymatgen.core import Molecule, Structure 
+from pymatgen.core.surface import SlabGenerator # takes a bulk crystal and cuts a surface slab with a certain Miller index, plus vacuum and thickness.
 from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
 
 # --------------------------------------------------------------------------
@@ -67,6 +67,7 @@ SITE_TYPES = ("ontop", "bridge", "hollow")
 # --------------------------------------------------------------------------
 # Stage 1: bulk -> slab -> sites
 # --------------------------------------------------------------------------
+#Converts a string of the facet into a tuple, 111 to (1,1,1)
 def parse_miller(facet):
     """'111' -> (1,1,1);  '1,-1,0' or '1 -1 0' -> (1,-1,0)."""
     facet = str(facet).strip()
@@ -77,7 +78,7 @@ def parse_miller(facet):
         raise ValueError(f"Can't parse facet '{facet}'. Use e.g. 111 or 1,-1,0")
     return tuple(int(p) for p in parts)
 
-
+#Used to make fetch bulk crystals only elemental surfaces when MP isnt available
 def ase_bulk(metal):
     """Offline fallback for pure elements: ASE's tabulated reference crystal structure."""
     from ase.build import bulk
@@ -91,7 +92,7 @@ def ase_bulk(metal):
         atoms = bulk(metal)
     return AseAtomsAdaptor.get_structure(atoms)
 
-
+#Retrieves mp_api key
 def mp_api_key():
     """MP_API_KEY from the environment, or (Windows) the persistent user variable that `setx` writes -
     so terminals opened before `setx` still find it."""
@@ -107,7 +108,7 @@ def mp_api_key():
             pass
     return key
 
-
+#metal/mp_id/bulk file -> Bulk Crystal,source (MP or ASE)
 def get_bulk(metal=None, mp_id=None, bulk_file=None, api_key=None, log=print):
     """Return (conventional bulk Structure, source label).
 
@@ -125,19 +126,23 @@ def get_bulk(metal=None, mp_id=None, bulk_file=None, api_key=None, log=print):
             if mp_id:
                 structure, source = mpr.get_structure_by_material_id(mp_id), mp_id
             else:
+                if not metal or not str(metal).strip():
+                    raise ValueError("empty formula - give an element, formula or MP id")
                 docs = mpr.materials.summary.search(
                     formula=metal,
                     fields=["material_id", "formula_pretty", "energy_above_hull", "structure"],
                 )
                 if not docs:
                     raise ValueError(f"No Materials Project entry for formula '{metal}'")
-                doc = min(docs, key=lambda d: d.energy_above_hull)  # most stable polymorph
+                # most stable polymorph; some entries have no hull energy -> rank them last
+                doc = min(docs, key=lambda d: np.inf if d.energy_above_hull is None else d.energy_above_hull)
                 structure, source = doc.structure, str(doc.material_id)
-                log(f"[MP] {metal}: using {source} (E_hull = {doc.energy_above_hull:.3f} eV/atom)")
+                ehull = "n/a" if doc.energy_above_hull is None else f"{doc.energy_above_hull:.3f}"
+                log(f"[MP] {metal}: using {source} (E_hull = {ehull} eV/atom)")
     structure = SpacegroupAnalyzer(structure).get_conventional_standard_structure()
     return structure, source
 
-
+#Helper function that checks if we have api access
 def _has_mp_api():
     try:
         import mp_api.client  # noqa: F401
@@ -146,8 +151,8 @@ def _has_mp_api():
         return False
 
 
-def build_slab(bulk, miller, thickness=8.0, vacuum=15.0, termination=0, min_ab=8.0):
-    """Cleave a slab and repeat it in-plane until both a and b are >= min_ab (Angstrom)."""
+def build_slabs(bulk, miller, thickness=8.0, vacuum=15.0, min_ab=8.0):
+    """Every termination of a facet, each repeated in-plane until a and b are >= min_ab (Angstrom)."""
     gen = SlabGenerator(
         bulk, miller,
         min_slab_size=thickness, min_vacuum_size=vacuum,
@@ -156,26 +161,59 @@ def build_slab(bulk, miller, thickness=8.0, vacuum=15.0, termination=0, min_ab=8
     slabs = gen.get_slabs(symmetrize=False)
     if not slabs:
         raise RuntimeError(f"pymatgen produced no slab for {miller}")
+    out = []
+    for s in slabs:
+        s = s.copy()
+        a, b = s.lattice.abc[:2]
+        s.make_supercell([max(1, int(np.ceil(min_ab / a))), max(1, int(np.ceil(min_ab / b))), 1])
+        out.append(s)
+    return out
+
+
+def build_slab(bulk, miller, thickness=8.0, vacuum=15.0, termination=0, min_ab=8.0):
+    """One termination of a facet. Returns (slab, number of terminations)."""
+    slabs = build_slabs(bulk, miller, thickness, vacuum, min_ab)
     if termination >= len(slabs):
         raise ValueError(f"Termination {termination} requested, only {len(slabs)} available")
-    slab = slabs[termination].copy()
-    a, b = slab.lattice.abc[:2]
-    slab.make_supercell([max(1, int(np.ceil(min_ab / a))), max(1, int(np.ceil(min_ab / b))), 1])
-    return slab, len(slabs)
+    return slabs[termination], len(slabs)
 
 
-def find_sites(slab, site_type="all", height=1.8):
-    """Return list of (site_label, cartesian coords) for the top surface."""
+def miller_label(miller):
+    """(1,-1,0) -> '1-10' (used in surface ids and file names)."""
+    return "".join(str(i) for i in miller)
+
+
+def classify_site(slab, xyz, tol=0.3):
+    """Site type from how many slab atoms are (equally) nearest the site point.
+
+    pymatgen's labels come from a Delaunay triangulation and call the 4-fold hollow of fcc(100)/(110)
+    a 'bridge' (it is the midpoint of a square's diagonal), so the type is re-derived geometrically:
+    1 nearest atom -> ontop, 2 -> bridge, >= 3 -> hollow. Returns (type, coordination)."""
+    nbrs = slab.get_sites_in_sphere(np.asarray(xyz), 4.0)
+    d = np.sort([n.nn_distance for n in nbrs])
+    n = int(np.sum(d < d[0] + tol)) if len(d) else 0
+    return ("ontop" if n <= 1 else "bridge" if n == 2 else "hollow"), n
+
+
+def find_sites(slab, site_type="all", height=1.8, with_coordination=False):
+    """Return list of (site_label, cartesian coords) for the top surface
+    (plus the site coordination number if with_coordination)."""
     asf = AdsorbateSiteFinder(slab)
     found = asf.find_adsorption_sites(distance=height, symm_reduce=0.01)
     if site_type == "all":
         wanted = SITE_TYPES
     else:
         wanted = (site_type,) if isinstance(site_type, str) else tuple(site_type)
-    sites = []
-    for st in wanted:
-        for i, xyz in enumerate(found.get(st, [])):
-            sites.append((f"{st}_{i}", np.array(xyz)))
+    sites, counts = [], {}
+    for xyz in found.get("all", []):
+        st, n = classify_site(slab, xyz)
+        if st not in wanted:
+            continue
+        label = f"{st}_{counts.get(st, 0)}"
+        counts[st] = counts.get(st, 0) + 1
+        sites.append((label, np.array(xyz), n) if with_coordination else (label, np.array(xyz)))
+    order = {t: i for i, t in enumerate(SITE_TYPES)}
+    sites.sort(key=lambda s: (order[s[0].split("_")[0]], int(s[0].split("_")[1])))
     return asf, sites
 
 
@@ -193,6 +231,7 @@ def make_molecule(name, rotation=0.0, tilt=0.0):
 
 
 def heights_along_normal(atoms, normal):
+    """Height of every atom measured along the surface normal."""
     return atoms.get_positions() @ normal
 
 
@@ -220,6 +259,8 @@ def to_ase(structure, normal, n_slab):
 # Stage 2: UMA relaxation + adsorption energy
 # --------------------------------------------------------------------------
 def load_calculator(model="uma-s-1p1", device=None, backend="uma", log=print):
+    """Return the ASE calculator for the UMA model on GPU if available. On Windows (no Triton) it
+    switches off compilation and uses fairchem's general backend: same energies, slower."""
     if backend == "emt":  # pipeline debugging only - energies are NOT physical
         from ase.calculators.emt import EMT
         log("[WARN] Using EMT test calculator - numbers are meaningless, for debugging only.")
@@ -247,6 +288,8 @@ def load_calculator(model="uma-s-1p1", device=None, backend="uma", log=print):
 
 
 def relax(atoms, calc, fmax=0.05, steps=300, traj=None):
+    """Relax the structure with LBFGS until all forces < fmax (eV/A) or `steps` is reached.
+    Returns (energy in eV, converged?, number of steps)."""
     atoms.calc = calc
     opt = LBFGS(atoms, trajectory=traj, logfile=None)
     converged = opt.run(fmax=fmax, steps=steps)
@@ -280,6 +323,8 @@ def check_adsorbate(initial, final, normal, n_slab):
 
 
 def gas_reference(name, refs=None):
+    """Sum of the per-atom reference energies for an intermediate (the 'Sum refs' in
+    E_ads = E(slab+ads) - E(slab) - Sum refs)."""
     species, _ = INTERMEDIATES[name]
     refs = refs or REFERENCE_ENERGIES
     return sum(refs[s] for s in species)

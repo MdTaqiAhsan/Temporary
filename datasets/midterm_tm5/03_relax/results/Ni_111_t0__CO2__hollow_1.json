@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_111_t0__CO2__hollow_1",
+ "surface_id": "Ni_111_t0",
+ "adsorbate": "CO2",
+ "site_id": "hollow_1",
+ "x": 6.143248018560589,
+ "y": 4.965528256100429,
+ "z": 21.863764011782997,
+ "status": "ok",
+ "E_total": -472.13092529513597,
+ "converged": true,
+ "steps": 20,
+ "flags": [],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Ni_111_t0__CO2__hollow_1.extxyz",
+ "seconds": 2.36
+}

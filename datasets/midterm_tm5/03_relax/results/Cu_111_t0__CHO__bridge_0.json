@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_111_t0__CHO__bridge_0",
+ "surface_id": "Cu_111_t0",
+ "adsorbate": "CHO",
+ "site_id": "bridge_0",
+ "x": 5.691657345956365,
+ "y": 3.286079900823013,
+ "z": 22.4543056123802,
+ "status": "ok",
+ "E_total": -316.9267763867953,
+ "converged": true,
+ "steps": 44,
+ "flags": [],
+ "n_atoms": 99,
+ "structure": "03_relax\\structures\\Cu_111_t0__CHO__bridge_0.extxyz",
+ "seconds": 5.03
+}

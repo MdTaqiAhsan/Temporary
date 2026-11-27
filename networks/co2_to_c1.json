@@ -1,0 +1,82 @@
+{
+  "name": "CO2 hydrogenation to C1 products (thermal; H supplied by dissociated H2)",
+  "version": "draft-1 (2026-11-22), to be verified by Dr. Khare",
+  "conditions": {"T_K": 573.15, "P_bar": 1.0},
+
+  "gas_energies_eV": {
+    "H2": 0.0, "H2O": 0.0, "CO": 0.0, "CO2": -0.316, "HCOOH": -0.472, "H2CO": -0.3, "CH3OH": -1.627, "CH4": -2.937
+  },
+  "gas_energies_note": "ELECTRONIC energies (no zero-point energy), to match the UMA adsorption energies, on the reference scale H = 1/2 H2, O = H2O - H2, C = CO - O. Built from experimental 298 K enthalpies of formation (NIST) minus each molecule's zero-point energy relative to the references (ZPE: H2 0.27, H2O 0.56, CO 0.13, CO2 0.31, CH4 1.18, CH3OH 1.36, HCOOH 0.89, H2CO 0.72 eV); 0-298 K thermal enthalpy neglected. With ZPE kept, the values reproduce CO2 + 3H2 -> CH3OH + H2O = -49 kJ/mol and CO2 + 4H2 -> CH4 + 2H2O = -165 kJ/mol.",
+
+  "species": {
+    "H":      {"symbols": ["H"], "positions": [[0, 0, 0]], "height": 1.0},
+    "H2":     {"symbols": ["H", "H"], "positions": [[-0.37, 0, 0], [0.37, 0, 0]], "height": 2.0, "weak": true},
+    "O":      {"symbols": ["O"], "positions": [[0, 0, 0]], "height": 1.2},
+    "OH":     {"symbols": ["O", "H"], "positions": [[0, 0, 0], [0, 0, 0.97]], "height": 1.4},
+    "H2O":    {"symbols": ["O", "H", "H"], "positions": [[0, 0, 0], [0.76, 0, 0.59], [-0.76, 0, 0.59]], "height": 2.2, "weak": true},
+    "CO2":    {"symbols": ["C", "O", "O"], "positions": [[0, 0, 0], [1.16, 0, 0], [-1.16, 0, 0]], "height": 2.6, "weak": true},
+    "CO":     {"symbols": ["C", "O"], "positions": [[0, 0, 0], [0, 0, 1.15]], "height": 1.6},
+    "COOH":   {"symbols": ["C", "O", "O", "H"], "positions": [[0, 0, 0], [1.07, 0, 0.70], [-1.07, 0, 0.75], [-1.07, 0, 1.72]], "height": 1.8},
+    "HCOO":   {"symbols": ["O", "O", "C", "H"], "positions": [[-1.1, 0, 0], [1.1, 0, 0], [0, 0, 0.72], [0, 0, 1.82]], "height": 1.8},
+    "HCOOH":  {"symbols": ["O", "C", "H", "O", "H"], "positions": [[0, 0, 0], [0, 0, 1.22], [-0.95, 0, 1.78], [1.15, 0, 1.95], [1.98, 0, 1.45]], "height": 2.2, "weak": true},
+    "H2COOH": {"symbols": ["O", "C", "H", "H", "O", "H"], "positions": [[0, 0, 0], [0, 0, 1.40], [-0.55, 0.90, 1.75], [-0.55, -0.90, 1.75], [1.27, 0, 2.02], [1.92, 0, 1.36]], "height": 1.5},
+    "HCO":    {"symbols": ["C", "O", "H"], "positions": [[0, 0, 0], [1.00, 0, 0.75], [-0.95, 0, 0.55]], "height": 1.6},
+    "H2CO":   {"symbols": ["C", "O", "H", "H"], "positions": [[0, 0, 0], [1.15, 0, 0.55], [-0.55, 0.90, 0.50], [-0.55, -0.90, 0.50]], "height": 1.9, "weak": true},
+    "H3CO":   {"symbols": ["O", "C", "H", "H", "H"], "positions": [[0, 0, 0], [0, 0, 1.42], [1.03, 0, 1.78], [-0.51, 0.89, 1.78], [-0.51, -0.89, 1.78]], "height": 1.4},
+    "CH3OH":  {"symbols": ["O", "C", "H", "H", "H", "H"], "positions": [[0, 0, 0], [0, 0, 1.43], [1.03, 0, 1.79], [-0.51, 0.89, 1.79], [-0.51, -0.89, 1.79], [0.92, 0, -0.25]], "height": 2.3, "weak": true},
+    "CH3":    {"symbols": ["C", "H", "H", "H"], "positions": [[0, 0, 0], [1.03, 0, 0.36], [-0.51, 0.89, 0.36], [-0.51, -0.89, 0.36]], "height": 1.6},
+    "CH4":    {"symbols": ["H", "C", "H", "H", "H"], "positions": [[0, 0, 0], [0, 0, 1.09], [1.03, 0, 1.45], [-0.51, 0.89, 1.45], [-0.51, -0.89, 1.45]], "height": 2.3, "weak": true}
+  },
+  "species_note": "Binding atom (or the midpoint of two binding atoms, for bidentate formate) at the origin, the rest pointing away from the surface; 'height' = start height above the local surface (A). Geometries are starting guesses; every species is relaxed with UMA on every distinct site and the most stable valid site is kept. 'weak' = physisorbed species, allowed to drift off the surface without being rejected.",
+
+  "steps": [
+    {"id": "R1",  "label": "H2* -> 2H*",          "type": "surface", "kind": "dissociation", "combined": "H2",     "fragment": [1],          "reactants": ["H2*"],            "products": ["H*", "H*"]},
+    {"id": "R2",  "label": "CO2* + H* -> HCOO*",  "type": "surface", "kind": "association",  "combined": "HCOO",   "fragment": [3],          "reactants": ["CO2*", "H*"],     "products": ["HCOO*"]},
+    {"id": "R3",  "label": "CO2* + H* -> COOH*",  "type": "surface", "kind": "association",  "combined": "COOH",   "fragment": [3],          "reactants": ["CO2*", "H*"],     "products": ["COOH*"]},
+    {"id": "R4",  "label": "COOH* -> CO* + OH*",  "type": "surface", "kind": "dissociation", "combined": "COOH",   "fragment": [2, 3],       "reactants": ["COOH*"],          "products": ["CO*", "OH*"]},
+    {"id": "R5",  "label": "HCOO* + H* -> HCOOH*", "type": "surface", "kind": "association", "combined": "HCOOH",  "fragment": [4],          "reactants": ["HCOO*", "H*"],    "products": ["HCOOH*"]},
+    {"id": "R6",  "label": "COOH* + H* -> HCOOH*", "type": "surface", "kind": "association", "combined": "HCOOH",  "fragment": [2],          "reactants": ["COOH*", "H*"],    "products": ["HCOOH*"]},
+    {"id": "R7",  "label": "HCOOH* + H* -> H2COOH*", "type": "surface", "kind": "association", "combined": "H2COOH", "fragment": [2],        "reactants": ["HCOOH*", "H*"],   "products": ["H2COOH*"]},
+    {"id": "R8",  "label": "H2COOH* -> H2CO* + OH*", "type": "surface", "kind": "dissociation", "combined": "H2COOH", "fragment": [4, 5],    "reactants": ["H2COOH*"],        "products": ["H2CO*", "OH*"]},
+    {"id": "R9",  "label": "CO* + H* -> HCO*",    "type": "surface", "kind": "association",  "combined": "HCO",    "fragment": [2],          "reactants": ["CO*", "H*"],      "products": ["HCO*"]},
+    {"id": "R10", "label": "HCO* + H* -> H2CO*",  "type": "surface", "kind": "association",  "combined": "H2CO",   "fragment": [3],          "reactants": ["HCO*", "H*"],     "products": ["H2CO*"]},
+    {"id": "R11", "label": "H2CO* + H* -> H3CO*", "type": "surface", "kind": "association",  "combined": "H3CO",   "fragment": [2],          "reactants": ["H2CO*", "H*"],    "products": ["H3CO*"]},
+    {"id": "R12", "label": "H3CO* + H* -> CH3OH*", "type": "surface", "kind": "association", "combined": "CH3OH",  "fragment": [5],          "reactants": ["H3CO*", "H*"],    "products": ["CH3OH*"]},
+    {"id": "R13", "label": "H3CO* -> CH3* + O*",  "type": "surface", "kind": "dissociation", "combined": "H3CO",   "fragment": [1, 2, 3, 4], "reactants": ["H3CO*"],          "products": ["CH3*", "O*"]},
+    {"id": "R14", "label": "CH3* + H* -> CH4*",   "type": "surface", "kind": "association",  "combined": "CH4",    "fragment": [0],          "reactants": ["CH3*", "H*"],     "products": ["CH4*"]},
+    {"id": "R15", "label": "O* + H* -> OH*",      "type": "surface", "kind": "association",  "combined": "OH",     "fragment": [1],          "reactants": ["O*", "H*"],       "products": ["OH*"]},
+    {"id": "R16", "label": "OH* + H* -> H2O*",    "type": "surface", "kind": "association",  "combined": "H2O",    "fragment": [1],          "reactants": ["OH*", "H*"],      "products": ["H2O*"]},
+
+    {"id": "A1", "label": "H2(g) -> H2*",       "type": "adsorption", "reactants": ["H2(g)"],  "products": ["H2*"]},
+    {"id": "A2", "label": "CO2(g) -> CO2*",     "type": "adsorption", "reactants": ["CO2(g)"], "products": ["CO2*"]},
+    {"id": "D1", "label": "CO* -> CO(g)",       "type": "desorption", "reactants": ["CO*"],    "products": ["CO(g)"]},
+    {"id": "D2", "label": "H2O* -> H2O(g)",     "type": "desorption", "reactants": ["H2O*"],   "products": ["H2O(g)"]},
+    {"id": "D3", "label": "HCOOH* -> HCOOH(g)", "type": "desorption", "reactants": ["HCOOH*"], "products": ["HCOOH(g)"]},
+    {"id": "D4", "label": "H2CO* -> H2CO(g)",   "type": "desorption", "reactants": ["H2CO*"],  "products": ["H2CO(g)"]},
+    {"id": "D5", "label": "CH3OH* -> CH3OH(g)", "type": "desorption", "reactants": ["CH3OH*"], "products": ["CH3OH(g)"]},
+    {"id": "D6", "label": "CH4* -> CH4(g)",     "type": "desorption", "reactants": ["CH4*"],   "products": ["CH4(g)"]}
+  ],
+  "steps_note": "Surface steps get their barrier from NEB. 'combined' is the bigger species of the step and 'fragment' the atoms (indices into its geometry) that split off; the separated state is generated by moving the fragment to a neighbouring site. Association: separated -> combined. Dissociation: combined -> separated. Adsorption is taken as non-activated and a desorption barrier equals its desorption energy.",
+
+  "pathways": {
+    "CO via COOH":       {"product": "CO",    "steps": ["A2", "A1", "R1", "R3", "R4", "R16", "D2", "D1"]},
+    "HCOOH via HCOO":    {"product": "HCOOH", "steps": ["A2", "A1", "R1", "R2", "R5", "D3"]},
+    "HCOOH via COOH":    {"product": "HCOOH", "steps": ["A2", "A1", "R1", "R3", "R6", "D3"]},
+    "H2CO via HCOOH":    {"product": "H2CO",  "steps": ["A2", "A1", "R1", "R2", "R5", "A1", "R1", "R7", "R8", "R16", "D2", "D4"]},
+    "H2CO via CO":       {"product": "H2CO",  "steps": ["A2", "A1", "R1", "R3", "R4", "R16", "D2", "A1", "R1", "R9", "R10", "D4"]},
+    "CH3OH via HCOOH":   {"product": "CH3OH", "steps": ["A2", "A1", "R1", "R2", "R5", "A1", "R1", "R7", "R8", "R16", "D2", "A1", "R1", "R11", "R12", "D5"]},
+    "CH3OH via CO":      {"product": "CH3OH", "steps": ["A2", "A1", "R1", "R3", "R4", "R16", "D2", "A1", "R1", "R9", "R10", "A1", "R1", "R11", "R12", "D5"]},
+    "CH4 via HCOOH":     {"product": "CH4",   "steps": ["A2", "A1", "R1", "R2", "R5", "A1", "R1", "R7", "R8", "R16", "D2", "A1", "R1", "R11", "R13", "A1", "R1", "R14", "R15", "R16", "D2", "D6"]},
+    "CH4 via CO":        {"product": "CH4",   "steps": ["A2", "A1", "R1", "R3", "R4", "R16", "D2", "A1", "R1", "R9", "R10", "A1", "R1", "R11", "R13", "A1", "R1", "R14", "R15", "R16", "D2", "D6"]}
+  },
+
+  "layout": {
+    "CO2(g)": [-1.7, 0], "CO2": [0, 0],
+    "HCOO": [1.6, 1.5], "COOH": [1.6, -1.5],
+    "HCOOH": [3.2, 0.4], "CO": [3.2, -2.4],
+    "H2COOH": [4.8, 1.5], "HCO": [4.8, -2.4],
+    "H2CO": [6.4, 0], "H3CO": [8.0, 0],
+    "CH3OH": [9.6, 1.4], "CH3": [9.6, -1.4], "CH4": [11.2, -1.4],
+    "HCOOH(g)": [3.2, 2.8], "CO(g)": [3.2, -4.3], "H2CO(g)": [6.4, 2.2], "CH3OH(g)": [11.2, 1.4], "CH4(g)": [12.8, -1.4]
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_100_t0__CHO__ontop_0",
+ "surface_id": "Ni_100_t0",
+ "adsorbate": "CHO",
+ "site_id": "ontop_0",
+ "x": 2.894620769417945e-16,
+ "y": 6.988232719455647e-16,
+ "z": 20.04451579622706,
+ "status": "ok",
+ "E_total": -352.31825900628303,
+ "converged": true,
+ "steps": 25,
+ "flags": [],
+ "n_atoms": 75,
+ "structure": "03_relax\\structures\\Ni_100_t0__CHO__ontop_0.extxyz",
+ "seconds": 2.36
+}

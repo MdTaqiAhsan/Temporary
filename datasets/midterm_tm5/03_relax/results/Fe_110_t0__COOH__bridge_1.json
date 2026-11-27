@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_110_t0__COOH__bridge_1",
+ "surface_id": "Fe_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "bridge_1",
+ "x": 5.785410106063656,
+ "y": 1.1688293479836576,
+ "z": 16.98353862063971,
+ "status": "ok",
+ "E_total": -245.98685991208458,
+ "converged": true,
+ "steps": 55,
+ "flags": [],
+ "n_atoms": 36,
+ "structure": "03_relax\\structures\\Fe_110_t0__COOH__bridge_1.extxyz",
+ "seconds": 10.62
+}

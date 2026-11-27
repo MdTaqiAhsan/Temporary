@@ -1,0 +1,8 @@
+{
+  "source": "mp-30",
+  "n_terminations": 1,
+  "n_atoms": 150,
+  "n_doped": 8,
+  "formula": "Cu142Ni8",
+  "top_layer": "Cu17Ni8"
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "Fe_110_t0__CO__hollow_0",
+ "surface_id": "Fe_110_t0",
+ "adsorbate": "CO",
+ "site_id": "hollow_0",
+ "x": 6.336401544736397,
+ "y": 0.7792195653224385,
+ "z": 16.98353862063971,
+ "status": "ok",
+ "E_total": -235.8300093524396,
+ "converged": true,
+ "steps": 61,
+ "flags": [],
+ "n_atoms": 34,
+ "structure": "03_relax\\structures\\Fe_110_t0__CO__hollow_0.extxyz",
+ "seconds": 11.54
+}

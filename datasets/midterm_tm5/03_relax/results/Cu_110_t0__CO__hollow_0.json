@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_110_t0__CO__hollow_0",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "CO",
+ "site_id": "hollow_0",
+ "x": 8.94357667892437,
+ "y": 3.794438230637574,
+ "z": 18.874972037869085,
+ "status": "ok",
+ "E_total": -308.3207548062245,
+ "converged": true,
+ "steps": 30,
+ "flags": [],
+ "n_atoms": 98,
+ "structure": "03_relax\\structures\\Cu_110_t0__CO__hollow_0.extxyz",
+ "seconds": 3.38
+}

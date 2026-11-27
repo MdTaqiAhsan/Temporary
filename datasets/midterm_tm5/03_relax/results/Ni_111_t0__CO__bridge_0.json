@@ -1,0 +1,17 @@
+{
+ "job_id": "Ni_111_t0__CO__bridge_0",
+ "surface_id": "Ni_111_t0",
+ "adsorbate": "CO",
+ "site_id": "bridge_0",
+ "x": 5.528923216704525,
+ "y": 3.1921253074931326,
+ "z": 21.863764011782997,
+ "status": "ok",
+ "E_total": -466.5606901858307,
+ "converged": true,
+ "steps": 26,
+ "flags": [],
+ "n_atoms": 98,
+ "structure": "03_relax\\structures\\Ni_111_t0__CO__bridge_0.extxyz",
+ "seconds": 3.03
+}

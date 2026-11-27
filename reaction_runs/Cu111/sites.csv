@@ -1,0 +1,5 @@
+site,kind,sub,elements,x,y
+bridge-CuCu,bridge,,CuCu,5.6916574,3.2860798599999996
+hollow-fcc-CuCuCu,hollow,fcc,CuCuCu,6.3240638166666665,3.651199866666667
+hollow-hcp-CuCuCu,hollow,hcp,CuCuCu,5.0592510200000005,2.9209598866666666
+ontop-Cu,ontop,,Cu,5.059251110000001,4.38143989

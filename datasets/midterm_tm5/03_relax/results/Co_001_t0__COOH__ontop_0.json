@@ -1,0 +1,17 @@
+{
+ "job_id": "Co_001_t0__COOH__ontop_0",
+ "surface_id": "Co_001_t0",
+ "adsorbate": "COOH",
+ "site_id": "ontop_0",
+ "x": 2.4719999032027054,
+ "y": 1.4272098095508112,
+ "z": 16.8792903,
+ "status": "ok",
+ "E_total": -403.0029682174107,
+ "converged": true,
+ "steps": 16,
+ "flags": [],
+ "n_atoms": 68,
+ "structure": "03_relax\\structures\\Co_001_t0__COOH__ontop_0.extxyz",
+ "seconds": 3.68
+}

@@ -1,0 +1,19 @@
+{
+ "job_id": "Co_111_t0__CO2__ontop_1",
+ "surface_id": "Co_111_t0",
+ "adsorbate": "CO2",
+ "site_id": "ontop_1",
+ "x": 2.854419619101623,
+ "y": 4.04444669061721,
+ "z": 19.162886368050938,
+ "status": "ok",
+ "E_total": -398.01784067141796,
+ "converged": true,
+ "steps": 51,
+ "flags": [
+  "desorbed"
+ ],
+ "n_atoms": 67,
+ "structure": "03_relax\\structures\\Co_111_t0__CO2__ontop_1.extxyz",
+ "seconds": 4.24
+}

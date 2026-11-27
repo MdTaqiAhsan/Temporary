@@ -1,0 +1,17 @@
+{
+ "job_id": "Cu_110_t0__COOH__ontop_0",
+ "surface_id": "Cu_110_t0",
+ "adsorbate": "COOH",
+ "site_id": "ontop_0",
+ "x": 2.894620769417946e-16,
+ "y": 5.703069228865796e-16,
+ "z": 18.87497203786908,
+ "status": "ok",
+ "E_total": -319.1507735320509,
+ "converged": true,
+ "steps": 31,
+ "flags": [],
+ "n_atoms": 100,
+ "structure": "03_relax\\structures\\Cu_110_t0__COOH__ontop_0.extxyz",
+ "seconds": 3.37
+}

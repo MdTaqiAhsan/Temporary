@@ -1,0 +1,17 @@
+{
+ "job_id": "Zn_101_t1__CO__bridge_2",
+ "surface_id": "Zn_101_t1",
+ "adsorbate": "CO",
+ "site_id": "bridge_2",
+ "x": 4.575129652347028,
+ "y": 8.453325321487146,
+ "z": 17.447235197870942,
+ "status": "ok",
+ "E_total": -52.53582430296825,
+ "converged": true,
+ "steps": 42,
+ "flags": [],
+ "n_atoms": 66,
+ "structure": "03_relax\\structures\\Zn_101_t1__CO__bridge_2.extxyz",
+ "seconds": 3.08
+}

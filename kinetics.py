@@ -53,10 +53,12 @@ PATHWAYS = {
 
 
 def gas_energies(co2_gas=CO2_GAS_DEFAULT):
+    """Gas-phase reference energies (eV) on the same scale as the adsorption energies."""
     return {"H2(g)": 0.0, "H2O(g)": 0.0, "CO(g)": 0.0, "CO2(g)": co2_gas}
 
 
 def default_bep():
+    """Placeholder BEP alpha/beta for each step (generic values, not fitted)."""
     return {k: dict(alpha=v[3], beta=v[4]) for k, v in STEPS.items()}
 
 
@@ -65,6 +67,7 @@ def _energy(species, e_ads, gas):
 
 
 def reaction_energy(step, e_ads, gas):
+    """Reaction energy dE of a step = sum of product energies - sum of reactant energies (eV)."""
     _, reac, prod, *_ = STEPS[step]
     return sum(_energy(s, e_ads, gas) for s in prod) - sum(_energy(s, e_ads, gas) for s in reac)
 
@@ -77,6 +80,7 @@ def activation_energy(dE, alpha, beta, kind):
 
 
 def rate_constant(Ea, T):
+    """Harmonic transition-state-theory rate constant k = (kB*T/h) * exp(-Ea / (kB*T)), in 1/s."""
     return KB * T / H_PLANCK * np.exp(-Ea / (KB * T))
 
 
