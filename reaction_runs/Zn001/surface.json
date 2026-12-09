@@ -1,0 +1,20 @@
+{
+ "source": "mp-79",
+ "n_terminations": 1,
+ "n_atoms": 36,
+ "n_doped": 0,
+ "formula": "Zn36",
+ "top_layer": "Zn9",
+ "E_slab": -25.232301676224818,
+ "converged": true,
+ "steps": 9,
+ "cell": [
+  7.843079404023481,
+  7.843079404023481,
+  24.365805100000003
+ ],
+ "E_slab_stage1": -25.232301676224818,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
+}

@@ -1,0 +1,5 @@
+site,kind,sub,elements,x,y
+bridge-ZnZn,bridge,,ZnZn,1.9607691800000002,4.150853775
+hollow-fcc-ZnZnZn,hollow,fcc,ZnZnZn,1.3071792133333333,2.26410218
+hollow-hcp-ZnZnZn,hollow,hcp,ZnZnZn,1.3071794066666667,3.773503503333334
+ontop-Zn,ontop,,Zn,2.6143589900000004,3.01880277

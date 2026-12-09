@@ -1,0 +1,20 @@
+{
+ "source": "mp-102",
+ "n_terminations": 1,
+ "n_atoms": 24,
+ "n_doped": 0,
+ "formula": "Co24",
+ "top_layer": "Co6",
+ "E_slab": -138.25888144247293,
+ "converged": true,
+ "steps": 5,
+ "cell": [
+  7.452865459083446,
+  7.0266289405185285,
+  21.079886821555586
+ ],
+ "E_slab_stage1": -138.25888144247293,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
+}

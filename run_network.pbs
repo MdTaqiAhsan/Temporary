@@ -1,0 +1,34 @@
+#!/bin/bash
+#PBS -N co2rr_network
+#PBS -q gpuq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb:gpu_type=h100
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+# Full CO2 -> C1 reaction network (reaction_network.py) on one metal surface, on one GPU.
+# One job per metal, so the four metals can run in parallel on different GPUs:
+#
+#   qsub -N net_Ni -v METAL=Ni,FACET=111 run_network.pbs
+#   qsub -N net_Fe -v METAL=Fe,FACET=110 run_network.pbs
+#   qsub -N net_Co -v METAL=Co,FACET=001 run_network.pbs     # hcp: (001) = basal (0001)
+#   qsub -N net_Zn -v METAL=Zn,FACET=001 run_network.pbs
+#
+# gpuq defaults to gpu_type=a100; we ask for h100 explicitly (the a100 nodes were down on 2026-12-07).
+# ~2.5-3 h per metal on a laptop RTX 4060, so 8 h walltime is a wide margin.
+# Resumable: if it stops, qsub the same line again - finished species and NEB bands are skipped.
+cd $PBS_O_WORKDIR
+source ~/.bashrc
+source $HOME/miniforge3/etc/profile.d/conda.sh
+conda activate co2rr
+export OMP_NUM_THREADS=8
+export HF_HUB_OFFLINE=1
+export PYTHONUNBUFFERED=1
+
+: "${METAL:?set METAL, e.g. -v METAL=Ni,FACET=111}"
+FACET=${FACET:-111}
+RUN=reaction_runs/${METAL}${FACET}
+echo "Node: $(hostname) | GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader) | run dir: $RUN | started $(date)"
+[ -f "$RUN/config.json" ] || python reaction_network.py init "$RUN" --host "$METAL" --facet "$FACET"
+python reaction_network.py all "$RUN"
+python reaction_network.py status "$RUN"
+echo "finished $(date)"

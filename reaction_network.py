@@ -28,6 +28,7 @@ Usage
   python reaction_network.py all runs/Cu111              # resumable: re-run to continue after a stop
   python reaction_network.py status runs/Cu111
   python reaction_network.py kinetics runs/Cu111         # re-derive rates/figures (fast, no model)
+  python reaction_network.py reslab runs/Cu111           # re-reference the bare slab (minutes), then kinetics
   python reaction_network.py diagram                     # draw the network (for checking, no calculations)
 """
 
@@ -269,6 +270,59 @@ def stage_species(run_dir, calc=None, log=print):
     best.to_csv(os.path.join(run_dir, "species_best.csv"), index=False)
     log(f"[2 species] best sites: " + ", ".join(f"{r.species}@{r.site} {r.E_ads:+.2f}" for r in best.itertuples()))
     return best
+
+
+def stage_reslab(run_dir, calc=None, log=print, tol=0.01):
+    """Re-reference the bare-slab energy (fixes the Fe(110) artefact found on 2026-12-07).
+
+    The bare slab from stage 1 can sit in a shallow local minimum: forces below fmax, but the slab relaxes
+    further as soon as an adsorbate perturbs it. On Fe(110) every slab+adsorbate relaxation ended with the
+    metal 0.6 A away from the stage-1 slab and 3.07 eV lower in energy, and that slab energy was booked as
+    adsorption energy (all E_ads ~3 eV too negative). Here the adsorbate is stripped from every best-site
+    species structure and the bare slab is relaxed again; the reference becomes the lowest of these and the
+    stage-1 slab. E_ads (species.csv, species_best.csv) is recomputed from E_total with that reference.
+    NEB results are untouched: start and end points of each band contain their own relaxed slab.
+    Idempotent; backups *.bak_before_reslab are written once. Metals without the problem change by ~0."""
+    from ase.io import read, write
+    cfg = load_config(run_dir)
+    net = load_network(cfg["network"])
+    sj = os.path.join(run_dir, "surface.json")
+    with open(sj) as f:
+        surf = json.load(f)
+    for name in ("surface.json", "species.csv", "species_best.csv", "steps.csv", "pathways.csv", "profiles.csv"):
+        p = os.path.join(run_dir, name)
+        if os.path.exists(p) and not os.path.exists(p + ".bak_before_reslab"):
+            with open(p) as fi, open(p + ".bak_before_reslab", "w") as fo:
+                fo.write(fi.read())
+    e_orig = float(surf.get("E_slab_stage1", surf["E_slab"]))
+    slab0 = _read_slab(run_dir)
+    n = len(slab0)
+    calc = calc or _calc(cfg, log)
+    cand = [("stage-1 slab", e_orig, slab0)]
+    for p in sorted(glob.glob(os.path.join(run_dir, "species", "*.extxyz"))):
+        if "__" in os.path.basename(p):
+            continue
+        bare = read(p)[:n].copy()
+        bare.set_tags(slab0.get_tags())
+        bare.set_constraint(slab0.constraints[0].copy())
+        e, conv, k = relax(bare, calc, cfg["fmax"], cfg["relax_steps"])
+        cand.append((os.path.basename(p)[:-7], e, bare))
+    src, e_new, slab_new = min(cand, key=lambda c: c[1])
+    if e_orig - e_new < tol:
+        src, e_new = "stage-1 slab", e_orig
+    else:
+        write(os.path.join(run_dir, "slab_reference.extxyz"), slab_new)
+    surf.update(E_slab_stage1=e_orig, E_slab=e_new, reslab_correction_eV=e_new - e_orig, reslab_source=src,
+                reslab_candidates=len(cand))
+    _jdump(sj, surf)
+    refs = {name: sum(REFERENCE_ENERGIES[s] for s in spec["symbols"]) for name, spec in net["species"].items()}
+    sp = pd.read_csv(os.path.join(run_dir, "species.csv"))
+    sp["E_ads"] = sp.E_total - e_new - sp.species.map(refs)
+    sp.to_csv(os.path.join(run_dir, "species.csv"), index=False)
+    pick_best_species(sp).to_csv(os.path.join(run_dir, "species_best.csv"), index=False)
+    log(f"[reslab] E_slab {e_orig:.3f} -> {e_new:.3f} eV (correction {e_new - e_orig:+.3f} eV, from {src}; "
+        f"{len(cand)} candidates); E_ads recomputed")
+    return e_new - e_orig
 
 
 def pick_best_species(df):
@@ -609,7 +663,11 @@ def stage_kinetics(run_dir, log=print):
                               highest_TS=highest[0], highest_TS_step=highest[2], energetic_span=span,
                               rate_determining_step=rds, missing_barriers=",".join(missing)))
     paths = pd.DataFrame(path_rows)
-    best_per = paths.sort_values("energetic_span").groupby("product").head(1).copy()
+    # a route with a missing barrier (no valid NEB) would count that step as free, so it only competes when no
+    # complete route to the product exists
+    paths["complete"] = paths.missing_barriers.fillna("") == ""
+    best_per = paths.sort_values(["complete", "energetic_span"], ascending=[False, True]) \
+        .groupby("product").head(1).copy()
     w = np.exp(-(best_per.energetic_span - best_per.energetic_span.min()) / kT)
     best_per["relative_rate"] = w / w.sum()
     paths = paths.merge(best_per[["pathway", "relative_rate"]], on="pathway", how="left")
@@ -823,6 +881,9 @@ def run_all(run_dir, log=print):
         stage_surface(run_dir, calc, log)
     calc = calc or _calc(cfg, log)
     stage_species(run_dir, calc, log)
+    with open(os.path.join(run_dir, "surface.json")) as f:
+        if "reslab_correction_eV" not in json.load(f):
+            stage_reslab(run_dir, calc, log)
     stage_neb(run_dir, calc, log)
     stage_kinetics(run_dir, log)
 
@@ -840,7 +901,7 @@ def main():
         pi.add_argument(f"--{k.replace('_', '-')}", type=float)
     pi.add_argument("--steps", nargs="*", help="only these surface steps (default: all)")
     pi.add_argument("--model")
-    for name in STAGES + ("all", "status"):
+    for name in STAGES + ("all", "status", "reslab"):
         sp = sub.add_parser(name)
         sp.add_argument("run_dir")
         if name == "neb":
@@ -876,6 +937,9 @@ def main():
     elif a.cmd == "neb":
         stage_neb(a.run_dir, log=log, only=a.only)
     elif a.cmd == "kinetics":
+        stage_kinetics(a.run_dir, log)
+    elif a.cmd == "reslab":      # re-reference the bare slab, then redo the kinetics with the corrected E_ads
+        stage_reslab(a.run_dir, log=log)
         stage_kinetics(a.run_dir, log)
 
 

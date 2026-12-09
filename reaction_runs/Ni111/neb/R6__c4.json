@@ -1,0 +1,16 @@
+{
+ "step": "R6",
+ "label": "COOH* + H* -> HCOOH*",
+ "config": 4,
+ "kind": "association",
+ "site_kind": "bridge",
+ "angle": -126.5,
+ "x": 4.9145986100000005,
+ "y": 2.1280835099999997,
+ "status": "rejected",
+ "E_separated": -195.9371120706844,
+ "E_combined": -194.98199918782805,
+ "separated_converged": true,
+ "reason": "fragment or rest changed bonds",
+ "seconds": 2.7
+}

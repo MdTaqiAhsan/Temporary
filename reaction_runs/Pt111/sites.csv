@@ -1,0 +1,5 @@
+site,kind,sub,elements,x,y
+bridge-PtPt,bridge,,PtPt,6.273513969999998,3.6220149
+hollow-fcc-PtPtPt,hollow,fcc,PtPtPt,6.97057099,4.0244609633333335
+hollow-hcp-PtPtPt,hollow,hcp,PtPtPt,5.57645682,3.219568763333333
+ontop-Pt,ontop,,Pt,5.57645669,4.82935329

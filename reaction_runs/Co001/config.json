@@ -1,0 +1,30 @@
+{
+ "host": "Co",
+ "mp_id": null,
+ "bulk_file": null,
+ "facet": "001",
+ "termination": 0,
+ "thickness": 7.0,
+ "vacuum": 12.0,
+ "min_ab": 7.0,
+ "max_layers": 4,
+ "dopant": null,
+ "pattern": "none",
+ "fraction": 0.0,
+ "layers": 1,
+ "seed": 0,
+ "network": "C:\\Users\\taqio\\OneDrive\\Desktop\\Mini Project\\networks\\co2_to_c1.json",
+ "steps": null,
+ "n_configs": 3,
+ "n_images": 7,
+ "fmax": 0.05,
+ "relax_steps": 300,
+ "neb_fmax": 0.1,
+ "neb_steps": 300,
+ "model": {
+  "backend": "uma",
+  "name": "uma-s-1p1",
+  "device": null
+ },
+ "T_K": 573.15
+}

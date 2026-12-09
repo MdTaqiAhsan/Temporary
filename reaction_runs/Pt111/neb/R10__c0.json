@@ -1,0 +1,16 @@
+{
+ "step": "R10",
+ "label": "HCO* + H* -> H2CO*",
+ "config": 0,
+ "kind": "association",
+ "site_kind": "hollow-fcc",
+ "angle": 49.0,
+ "x": 8.364684910126988,
+ "y": 6.439137559511059,
+ "status": "rejected",
+ "E_separated": -209.24113577822888,
+ "E_combined": -209.0804029569881,
+ "separated_converged": true,
+ "reason": "fragment or rest changed bonds",
+ "seconds": 8.2
+}

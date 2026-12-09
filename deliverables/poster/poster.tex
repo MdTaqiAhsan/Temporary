@@ -1,0 +1,229 @@
+% A0 portrait poster in IIT Delhi - Abu Dhabi colours.  Build: tectonic poster.tex
+\documentclass[20pt, a0paper, portrait, margin=0mm, innermargin=16mm, blockverticalspace=7mm, colspace=14mm]{tikzposter}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\graphicspath{{../figures/}}
+\setlist{leftmargin=1.1em, itemsep=5pt, topsep=4pt, label={\color{maroon}\large$\blacktriangleright$}}
+\usepackage{amssymb}
+
+% ---- IIT Delhi - Abu Dhabi palette (maroon from the institute's own template)
+\definecolor{maroon}{HTML}{8B2327}
+\definecolor{maroondark}{HTML}{5E1619}
+\definecolor{tint}{HTML}{F8EFEF}
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{5A5A5A}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolorstyle{iitdad}{
+  \definecolor{colorOne}{named}{maroon}\definecolor{colorTwo}{named}{maroondark}\definecolor{colorThree}{named}{tint}
+}{
+  \colorlet{backgroundcolor}{paper}\colorlet{framecolor}{paper}
+  \colorlet{titlefgcolor}{maroon}\colorlet{titlebgcolor}{paper}
+  \colorlet{blocktitlebgcolor}{maroon}\colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{paper}\colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{tint}\colorlet{innerblocktitlefgcolor}{ink}
+  \colorlet{innerblockbodybgcolor}{tint}\colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{tint}\colorlet{notefrcolor}{tint}
+}
+\usecolorstyle{iitdad}
+\usetitlestyle{Empty}
+\defineblockstyle{Clean}{titlewidthscale=1, bodywidthscale=1, titleleft, titleoffsetx=0pt, titleoffsety=0pt,
+  bodyoffsetx=0pt, bodyoffsety=0pt, bodyverticalshift=0pt, roundedcorners=4, linewidth=1.2mm,
+  titleinnersep=6mm, bodyinnersep=8mm}{
+  \draw[draw=tint, line width=1.2mm, fill=blockbodybgcolor, rounded corners=\blockroundedcorners]
+    (blockbody.south west) rectangle (blockbody.north east);
+  \ifBlockHasTitle
+    \draw[draw=maroon, fill=maroon, rounded corners=\blockroundedcorners]
+      (blocktitle.south west) rectangle (blocktitle.north east);
+  \fi
+}
+\useblockstyle{Clean}
+\defineinnerblockstyle{Panel}{titlewidthscale=1, bodywidthscale=1, titlecenter, titleoffsetx=0pt, titleoffsety=0pt,
+  bodyoffsetx=0pt, bodyoffsety=0pt, bodyverticalshift=0pt, roundedcorners=4, linewidth=0pt,
+  titleinnersep=6mm, bodyinnersep=8mm}{
+  \draw[fill=tint, draw=none, rounded corners=4] (innerblockbody.south west) rectangle (innerblockbody.north east);
+  \draw[draw=none, fill=maroon] (innerblockbody.south west) rectangle ([xshift=3mm]innerblockbody.north west);
+}
+\useinnerblockstyle{Panel}
+
+\newcommand{\fig}[2][1]{\par\vspace{3mm}{\centering\includegraphics[width=#1\linewidth]{#2}\par}\vspace{3mm}}
+\newcommand{\capt}[1]{{\small\color{muted}#1}}
+\newcommand{\stat}[2]{\begin{minipage}[t]{0.235\linewidth}\centering
+  {\color{maroon}\bfseries\fontsize{50}{54}\selectfont #1\par}\vspace{3mm}
+  {\color{ink}\fontsize{19}{24}\selectfont #2\par}\end{minipage}}
+
+\tikzposterlatexaffectionproofoff
+\settitle{%
+  {\color{maroon}\rule{\paperwidth}{16mm}}\par
+  \vspace{12mm}
+  \hspace*{30mm}%
+  \begin{minipage}[c]{0.71\paperwidth}\raggedright
+    {\color{maroon}\bfseries\fontsize{54}{66}\selectfont
+     Automated reaction-network screening with a machine-learned potential:
+     CO$_2$ hydrogenation to C1 products on transition metals\par}
+    \vspace{9mm}
+    {\color{ink}\fontsize{38}{46}\selectfont Mohammad Taqi Ahsan \quad $\cdot$ \quad Aditya Mohan\par}
+    \vspace{5mm}
+    {\color{muted}\fontsize{32}{40}\selectfont Supervisor: Dr.\ Rachit Khare \quad $\cdot$ \quad
+     Indian Institute of Technology Delhi -- Abu Dhabi\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.20\paperwidth}\raggedleft
+    \includegraphics[width=\linewidth]{iitd_ad_logo.pdf}
+  \end{minipage}\hspace*{30mm}\par
+  \vspace{12mm}
+  {\color{maroon}\rule{\paperwidth}{4mm}}\par}
+\begin{document}
+\maketitle[width=\paperwidth, titletotopverticalspace=0mm, innersep=0mm, linewidth=0mm]
+
+% =================================================================== STATS STRIP
+\begin{columns}
+\column{1}
+\block{}{
+\stat{17}{intermediates, each on every\\distinct site (68 relaxations)}\hfill
+\stat{48}{NEB bands: 16 steps,\\3 start configurations each}\hfill
+\stat{2.3\,h}{for the full network\\on one laptop GPU}\hfill
+\stat{0.91\,eV}{formate route wins;\\methane blocked at 2.43\,eV}
+}
+\end{columns}
+
+\begin{columns}
+% =================================================================== LEFT COLUMN
+\column{0.5}
+
+\block{1\quad Problem}{
+Turning CO$_2$ and H$_2$ into fuels and chemicals needs a catalyst, and the metal surface decides
+\emph{which} product forms: CO, formic acid, formaldehyde, methanol or methane.
+Predicting this from first principles means computing the energy of every intermediate on every
+site and the barrier of every elementary step. With density-functional theory (DFT) that is
+hours to days per calculation, so most studies examine one surface and a handful of steps.
+
+\vspace{5mm}
+\innerblock{}{
+\textbf{Our question:} can a machine-learned interatomic potential make the \emph{whole}
+reaction network on a surface (every intermediate, every site, every barrier) cheap enough to
+automate, and does the answer make chemical sense?}
+}
+
+\block{2\quad What we build on}{
+\begin{itemize}
+\item \textbf{OC20 / UMA.} The Open Catalyst dataset ($\sim$1.3\,M DFT relaxations of adsorbates on
+  surfaces) and Meta's UMA potential trained on it give DFT-like energies and forces in milliseconds.
+\item \textbf{Nudged elastic band (NEB)} with a climbing image finds the minimum-energy path and
+  transition state between two states.
+\item \textbf{CO$_2$ hydrogenation on Cu} is well studied by DFT: formate (HCOO*) is the main route to
+  methanol, the carboxyl (COOH*) route gives CO.
+\item \textbf{Scaling / BEP relations} estimate barriers from reaction energies. Our earlier version
+  used them; they are now replaced by explicit NEB barriers.
+\end{itemize}
+}
+
+\block{3\quad Method: one pipeline, any surface, any network}{
+\fig{pipeline.png}
+The reaction network is a plain list of steps in a JSON file. CO$_2\to$C1 is the example here;
+another network (or another reaction) plugs in without code changes.
+\vspace{5mm}
+
+\innerblock{}{
+\textbf{Adsorption energy} \hfill $E_\mathrm{ads} = E_\mathrm{slab+X} - E_\mathrm{slab} - \sum_i n_i\,\mu_i$\\[8pt]
+\textbf{Barrier} \hfill $E_a = \max(E_a^\mathrm{NEB},\ \Delta E,\ 0)$\\[8pt]
+\textbf{Rate constant (TST)} \hfill $k = \dfrac{k_BT}{h}\,\exp\!\left(-\dfrac{E_a}{k_BT}\right)$\\[8pt]
+\textbf{Route ranking} \hfill energetic span $\delta E$, \ relative rate $\propto e^{-\delta E/k_BT}$
+}
+\vspace{5mm}
+\begin{itemize}
+\item \textbf{Slab:} Cu(111), 3$\times$3, 4 layers (36 atoms), bottom 2 layers fixed, 12\,\AA{} vacuum.
+\item \textbf{Intermediates:} 17 species, each relaxed on every distinct site (68 relaxations); the
+  most stable placement that stays intact is kept.
+\item \textbf{NEB:} 3 start configurations per step (co-adsorbate on different nearby sites),
+  7 images, IDPP path, FIRE, then climbing image; lowest barrier kept. 16 steps $\to$ 48 bands.
+\item \textbf{Conditions:} 573\,K (300\,\textdegree C), 1 bar. Adsorption is non-activated; desorption
+  costs its desorption energy.
+\end{itemize}
+}
+
+\block{4\quad Tool: how one swapped atom changes binding}{
+Click any surface atom, change its element, and only the region near the change is recomputed.
+The map samples an 8$\times$8 grid plus every high-symmetry site (214 points), each a constrained
+UMA relaxation, then fits a periodic spline.
+\fig{heatmap_compare.png}
+\noindent\begin{minipage}[c]{0.31\linewidth}\centering
+\includegraphics[width=\linewidth]{fe_cluster_diff.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.65\linewidth}
+\textbf{Six Cu $\to$ Fe} (ringed): *H binds up to 0.6\,eV more strongly over the Fe ring and
+less strongly over the Cu atom inside it.\\[8pt]
+Only points within 5\,\AA{} of a swapped atom are recomputed; the rest are copied from the
+reference map, so a modified map takes about a minute.
+\end{minipage}
+}
+
+\block{}{
+{\small\color{muted}
+\textbf{References.} Chanussot \emph{et al.}, ACS Catal.\ 11, 6059 (2021) $\cdot$
+Wood \emph{et al.}, UMA, arXiv:2506.23971 (2025) $\cdot$
+Henkelman, Uberuaga, J\'onsson, J.\ Chem.\ Phys.\ 113, 9901 (2000) $\cdot$
+Kozuch \& Shaik, Acc.\ Chem.\ Res.\ 44, 101 (2011) $\cdot$
+Grabow \& Mavrikakis, ACS Catal.\ 1, 365 (2011) $\cdot$
+Jain \emph{et al.}, APL Mater.\ 1, 011002 (2013) $\cdot$
+Larsen \emph{et al.}, J.\ Phys.: Condens.\ Matter 29, 273002 (2017).}
+}
+
+% =================================================================== RIGHT COLUMN
+\column{0.5}
+
+\block{5\quad The CO$_2\to$C1 network on Cu(111)}{
+\fig[0.47]{network_diagram_Cu111.png}
+\capt{16 surface steps (R1--R16), 2 adsorption (A) and 6 desorption (D) steps. Each arrow carries
+its forward barrier from NEB (eV); dashed = NEB not fully converged.}
+}
+
+\block{6\quad Results}{
+\fig{products_Cu111.png}
+\vspace{2mm}
+\fig{agreement_matrix.png}
+\capt{Five metals, same network: predicted share of the total rate at 573\,K (colour) and effective
+barrier; outlined = products reported in experiments.}
+\begin{itemize}
+\item \textbf{Cu: formate route wins} (HCOO* 0.91\,eV vs COOH* 1.28\,eV), as in DFT studies; methane
+  is blocked by C--O scission (2.43\,eV), matching experiment.
+\item \textbf{Across metals:} methane gets easier Zn $\to$ Cu $\to$ Ni $\to$ Co (5.67, 2.43, 2.13,
+  1.60\,eV). Cu and Zn agree in part; Ni, Fe and Co, known methanation/RWGS catalysts, do not.
+\item \textbf{Cost:} $\approx$2.3\,h per surface on one laptop GPU (RTX 4060).
+\end{itemize}
+}
+
+\block{7\quad Analysis and limitations}{
+\begin{itemize}
+\item \textbf{Ranking, not rates.} The energetic span ignores coverages and gas pressures; a full
+  microkinetic model is the next step. Experiments on Cu give methanol and CO (reverse water-gas
+  shift), not free formic acid, so absolute selectivities should not be read from this.
+\item \textbf{Why Ni, Fe, Co disagree:} the network's only C--O scission is H$_3$CO*; the
+  methanation routes via CO*, HCO*, COH* dissociation are not yet in it. Each is one JSON entry.
+\item 10--14 of 16 barriers per metal are reliable (converged, no spike); the rest are flagged.
+\item No vibrational check of the transition states, no zero-point energy or entropy.
+\item One ML potential (UMA small); not yet checked against DFT for these barriers.
+\end{itemize}
+}
+
+\block{8\quad Next steps}{
+\begin{itemize}
+\item Add C--O scission steps; run Ru, Rh, Pd, Pt, Ag (in progress) to test the trend.
+\item Keep every configuration, not just the lowest barrier, and average over sites.
+\item Alloys and nanoparticles: many random surface arrangements and particle sizes
+  (terraces $+$ edges), then a site-weighted rate; compare a small vs a larger ML potential.
+\end{itemize}
+}
+
+\end{columns}
+
+% =================================================================== FOOTER
+\fill[maroon] (-0.5\paperwidth,-0.5\paperheight) rectangle (0.5\paperwidth,-0.5\paperheight+22mm);
+\node[white, anchor=west, font=\fontsize{24}{28}\selectfont] at (-0.5\paperwidth+30mm,-0.5\paperheight+11mm)
+  {Code and data: github.com/MdTaqiAhsan/CO2RR};
+\node[white, anchor=east, font=\fontsize{24}{28}\selectfont] at (0.5\paperwidth-30mm,-0.5\paperheight+11mm)
+  {Indian Institute of Technology Delhi -- Abu Dhabi};
+\end{document}

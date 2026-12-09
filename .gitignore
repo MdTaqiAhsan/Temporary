@@ -3,3 +3,9 @@ __pycache__/
 .vscode/
 run.pid
 .env
+*.pid
+*.log
+*.bak_*
+deliverables/__pycache__/
+deliverables/figures/_5metal_backup/
+diag_*.csv

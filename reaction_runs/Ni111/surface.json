@@ -1,0 +1,21 @@
+{
+ "source": "mp-23",
+ "n_terminations": 1,
+ "n_atoms": 36,
+ "n_doped": 0,
+ "formula": "Ni36",
+ "top_layer": "Ni9",
+ "layers": 4,
+ "E_slab": -165.62753603984575,
+ "converged": true,
+ "steps": 6,
+ "cell": [
+  7.371897622272707,
+  7.371897622272705,
+  24.076516814139595
+ ],
+ "E_slab_stage1": -165.62753603984575,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
+}

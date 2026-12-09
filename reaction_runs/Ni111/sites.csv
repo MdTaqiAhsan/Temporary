@@ -1,0 +1,5 @@
+site,kind,sub,elements,x,y
+bridge-NiNi,bridge,,NiNi,5.528923260000001,3.192125315
+hollow-fcc-NiNiNi,hollow,fcc,NiNiNi,6.14324805,3.546805856666667
+hollow-hcp-NiNiNi,hollow,hcp,NiNiNi,4.914598473333333,2.8374447
+ontop-Ni,ontop,,Ni,4.9145982,4.256167079999999

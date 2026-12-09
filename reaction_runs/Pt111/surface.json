@@ -1,0 +1,21 @@
+{
+ "source": "mp-126",
+ "n_terminations": 1,
+ "n_atoms": 36,
+ "n_doped": 0,
+ "formula": "Pt36",
+ "top_layer": "Pt9",
+ "layers": 4,
+ "E_slab": -187.2043356743441,
+ "converged": true,
+ "steps": 7,
+ "cell": [
+  8.364685080380958,
+  8.364685080380958,
+  27.31894707467286
+ ],
+ "E_slab_stage1": -187.2043356743441,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
+}

@@ -1,0 +1,16 @@
+{
+ "step": "R6",
+ "label": "COOH* + H* -> HCOOH*",
+ "config": 0,
+ "kind": "association",
+ "site_kind": "hollow-hcp",
+ "angle": -143.2,
+ "x": 2.788228283333334,
+ "y": 3.2195687066666667,
+ "status": "rejected",
+ "E_separated": -217.1257544791979,
+ "E_combined": -216.53544763565088,
+ "separated_converged": true,
+ "reason": "fragment or rest changed bonds",
+ "seconds": 5.4
+}

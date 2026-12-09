@@ -1,0 +1,20 @@
+{
+ "source": "mp-13",
+ "n_terminations": 1,
+ "n_atoms": 24,
+ "n_doped": 0,
+ "formula": "Fe24",
+ "top_layer": "Fe6",
+ "E_slab": -164.7070242685125,
+ "converged": true,
+ "steps": 6,
+ "cell": [
+  7.438384422081848,
+  8.097887264341184,
+  20.244718160852962
+ ],
+ "E_slab_stage1": -161.6318093776932,
+ "reslab_correction_eV": -3.0752148908192964,
+ "reslab_source": "H2",
+ "reslab_candidates": 18
+}

@@ -1,0 +1,21 @@
+{
+ "source": "mp-74",
+ "n_terminations": 1,
+ "n_atoms": 36,
+ "n_doped": 0,
+ "formula": "Rh36",
+ "top_layer": "Rh9",
+ "layers": 4,
+ "E_slab": -225.7964435080878,
+ "converged": true,
+ "steps": 0,
+ "cell": [
+  8.07368619769681,
+  8.073686197696814,
+  26.36854870361128
+ ],
+ "E_slab_stage1": -225.7964435080878,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
+}

@@ -1,0 +1,272 @@
+% ACOD310 Mini Project final report (ACL template). Build: tectonic report.tex
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\graphicspath{{../figures/}}
+
+\newcommand{\ce}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\ads}{$^{*}$}
+
+\title{Automated Reaction-Network Screening with a Machine-Learned Potential:\\
+CO$_2$ Hydrogenation to C1 Products on Cu(111)}
+
+\author{Mohammad Taqi Ahsan \and Aditya Mohan \\
+  IIT Delhi -- Abu Dhabi \\
+  Supervisor: Dr.\ Rachit Khare}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which product a metal surface makes from CO$_2$ and H$_2$ is decided by the energies of many
+intermediates and the barriers of many elementary steps, and computing all of them with
+density-functional theory (DFT) is too slow to do routinely. We built an automated pipeline that
+takes any metal or alloy surface and any reaction network, written as a list of elementary steps,
+and returns adsorption energies on every distinct site, a nudged-elastic-band (NEB) barrier for every
+step, transition-state-theory rate constants and an energetic-span ranking of the products. All
+energies and forces come from the UMA machine-learned potential. Applied to a 16-step CO$_2\to$C1
+network on Cu(111) at 573\,K, the full calculation (68 relaxations, 48 NEB bands) takes about 2.3\,h
+on a laptop GPU. The formate route is preferred over the carboxyl route, and methane formation is
+blocked by C--O scission of methoxy (2.43\,eV), both consistent with the DFT literature on Cu. We also
+built an interactive tool that maps how substituting individual surface atoms changes adsorption
+energies. We discuss what the ranking can and cannot predict, and the steps needed before the method
+is applied to alloys and nanoparticles.
+\end{abstract}
+
+\section{Introduction}
+Catalytic hydrogenation of CO$_2$ can give CO, formic acid, formaldehyde, methanol or methane, and
+the metal decides which. Copper-based catalysts make methanol, nickel makes methane. Explaining or
+predicting this requires the adsorption energy of every intermediate and the barrier of every
+elementary step on the surface of interest. With DFT, a single relaxation takes hours and a single
+NEB barrier takes days, so most computational studies treat one surface, one site type and a
+selected subset of steps.
+
+Machine-learned interatomic potentials trained on large DFT datasets now reproduce DFT energies and
+forces at a small fraction of the cost \citep{chanussot2021oc20,wood2025uma}. This makes it possible
+to treat the reaction network exhaustively: every intermediate on every site, several starting
+geometries for every barrier, on many surfaces.
+
+Our contributions are: (i) a general, resumable pipeline that turns a surface and a reaction network
+into barriers, rate constants and a product ranking without manual set-up; (ii) its application to a
+16-step CO$_2\to$C1 network on Cu(111) with all barriers from NEB; and (iii) an interactive
+adsorption-energy map that shows how swapping surface atoms changes binding.\footnote{Code:
+\texttt{github.com/MdTaqiAhsan/CO2RR}}
+
+\section{Related Work}
+\textbf{Data and potentials.} The Open Catalyst 2020 dataset contains about 1.3 million DFT
+relaxations of adsorbates on surfaces \citep{chanussot2021oc20}; UMA is a universal potential trained
+on it and on other datasets \citep{wood2025uma}. Bulk structures come from the Materials Project
+\citep{jain2013mp}, handled with pymatgen \citep{ong2013pymatgen} and ASE \citep{larsen2017ase}.
+
+\textbf{Barriers.} The climbing-image NEB \citep{henkelman2000cineb} locates the transition state
+between two minima; IDPP interpolation gives a better initial path \citep{smidstrup2014idpp}, and FIRE
+is a robust optimiser for it \citep{bitzek2006fire}. Linear Br{\o}nsted--Evans--Polanyi (BEP) and
+scaling relations estimate barriers from reaction energies \citep{norskov2002bep}; we used them in the
+first half of this project and have replaced them with explicit NEB barriers.
+
+\textbf{Networks and screening.} \citet{ulissi2017network} used scaling relations and machine learning
+to decide which steps of a large network need explicit DFT; \citet{tran2018active} screened
+intermetallics for CO$_2$ reduction with active learning on adsorption energies. For Cu, DFT
+studies find that methanol forms mainly through formate (HCOO\ads), while the carboxyl (COOH\ads)
+route leads to CO \citep{grabow2011methanol,kattel2017cuzno}.
+
+\textbf{Kinetics.} Rate constants follow transition-state theory \citep{eyring1935tst}; the
+energetic-span model \citep{kozuch2011span} identifies the effective barrier of a catalytic route from
+its energy profile without solving a full microkinetic model.
+
+\section{Problem Statement}
+Given (a) a surface, described by a bulk crystal, a facet and optional substituted atoms, and (b) a
+reaction network, given as a list of elementary steps between gas species and adsorbed
+intermediates, compute automatically: the most stable adsorption energy of each intermediate over all
+distinct sites, the forward and reverse barrier of each surface step, the rate constants at reaction
+conditions, and the fastest route to each product. The method must need no manual geometry
+preparation, must resume after interruption, and must be cheap enough to repeat for many surfaces.
+We test it on CO$_2$ hydrogenation to five C1 products (CO, HCOOH, H$_2$CO, CH$_3$OH, CH$_4$) on
+Cu(111) at 573\,K and 1\,bar.
+
+\section{Methodology}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{pipeline.png}
+\caption{The pipeline. The reaction network is an input file, so other networks plug in unchanged.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} shows the four stages; each writes its own files and skips finished work.
+
+\textbf{Surface.} Cu (Materials Project mp-30) is cut along (111) into a 3$\times$3, four-layer slab
+(36 atoms) with 12\,\AA{} vacuum; the bottom two layers are fixed. Distinct adsorption sites
+(on-top, bridge, fcc and hcp hollow) are found by symmetry. All energies and forces use UMA
+(\texttt{uma-s-1p1}, OC20 task) through fairchem and ASE on one RTX~4060 laptop GPU.
+
+\textbf{Intermediates.} Each of the 17 intermediates is placed on every distinct site and relaxed to
+0.05\,eV/\AA{} (68 relaxations). We keep the most stable placement that stays intact and bound.
+Adsorption energies are
+$E_\mathrm{ads} = E_\mathrm{slab+X} - E_\mathrm{slab} - \sum_i n_i\mu_i$, with atomic references
+$\mu_i$ on the OC20 scale.
+
+\textbf{Barriers.} For each surface step, the combined state (e.g.\ HCOO\ads{}+H\ads{} and
+HCOOH\ads) is built and relaxed. Three separated states are then generated by moving one fragment to
+a different nearby site, 2.2--4.6\,\AA{} away and at least 50$^\circ$ apart, preferring hollow over
+bridge over on-top sites. Each pair is joined by a 7-image IDPP path, optimised with FIRE and the
+improved-tangent NEB to 0.1\,eV/\AA, then with a climbing image. The lowest of the three barriers is
+kept (16 steps, 48 bands). The barrier used is $E_a=\max(E_a^\mathrm{NEB},\Delta E, 0)$. Adsorption
+is taken as non-activated and the desorption barrier equals the desorption energy.
+
+\textbf{Kinetics.} Rate constants are $k = (k_BT/h)\exp(-E_a/k_BT)$ at 573.15\,K. For every route to a
+product we compute the energetic span $\delta E$, the largest rise from any earlier state to a later
+transition state. Routes are ranked by $\delta E$ and the best route per product is given a relative
+rate $\propto \exp(-\delta E/k_BT)$, scaled so the rates sum to one.
+
+\textbf{Adsorption-energy maps.} To see how a local change in composition alters binding, an
+adsorbate is placed on an 8$\times$8 grid plus every high-symmetry site (214 points). Its binding
+atom may relax only vertically, so it stays above the chosen point. A periodic spline interpolates
+the map. Any surface atom can be clicked and substituted; only points within a chosen radius
+(e.g.\ 5\,\AA) of the change are recomputed, and a difference map shows the effect.
+
+\section{Results}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrc}
+\toprule
+ & Step & $\Delta E$ & $E_a$ & Conv. \\
+\midrule
+R1 & H$_2$\ads{} $\to$ 2H\ads & $-$0.07 & 0.80 & yes \\
+R2 & CO$_2$\ads{}+H\ads{} $\to$ HCOO\ads & 0.05 & 0.91 & no \\
+R3 & CO$_2$\ads{}+H\ads{} $\to$ COOH\ads & 0.87 & 1.28 & no \\
+R4 & COOH\ads{} $\to$ CO\ads{}+OH\ads & $-$0.16 & 0.42 & yes \\
+R5 & HCOO\ads{}+H\ads{} $\to$ HCOOH\ads & 0.01 & 0.06 & yes \\
+R6 & COOH\ads{}+H\ads{} $\to$ HCOOH\ads & $-$0.80 & 0.37 & yes \\
+R7 & HCOOH\ads{}+H\ads{} $\to$ H$_2$COOH\ads & 0.30 & 0.76 & no \\
+R8 & H$_2$COOH\ads{} $\to$ H$_2$CO\ads{}+OH\ads & 0.43 & 0.60 & yes \\
+R9 & CO\ads{}+H\ads{} $\to$ HCO\ads & 0.73 & 0.81 & yes \\
+R10 & HCO\ads{}+H\ads{} $\to$ H$_2$CO\ads & $-$0.64 & 0.20 & yes \\
+R11 & H$_2$CO\ads{}+H\ads{} $\to$ H$_3$CO\ads & $-$0.67 & 0.13 & yes \\
+R12 & H$_3$CO\ads{}+H\ads{} $\to$ CH$_3$OH\ads & $-$0.39 & 0.00 & yes \\
+R13 & H$_3$CO\ads{} $\to$ CH$_3$\ads{}+O\ads & 0.79 & 2.43 & no \\
+R14 & CH$_3$\ads{}+H\ads{} $\to$ CH$_4$\ads & $-$1.31 & 0.19 & yes \\
+R15 & O\ads{}+H\ads{} $\to$ OH\ads & $-$0.65 & 1.25 & yes \\
+R16 & OH\ads{}+H\ads{} $\to$ H$_2$O\ads & $-$0.41 & 0.23 & yes \\
+\bottomrule
+\end{tabular}
+\caption{Surface steps on Cu(111): reaction energy between the most stable states and forward
+barrier (eV, lowest of three NEB configurations). Conv.: whether that NEB reached 0.1\,eV/\AA. R12
+is barrierless.}
+\label{tab:steps}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{network_diagram_Cu111.png}
+\caption{The CO$_2\to$C1 network on Cu(111). Each arrow is labelled with its forward barrier (eV) and
+coloured green ($<$0.5), orange (0.5--1.0) or red ($>$1.0\,eV); dashed arrows mark unconverged NEB.}
+\label{fig:network}
+\end{figure}
+
+\textbf{Barriers.} Table~\ref{tab:steps} and Figure~\ref{fig:network} give all 16 surface steps.
+Hydrogenation of CO$_2$ to formate (R2, 0.91\,eV) is easier than to carboxyl (R3, 1.28\,eV). Later
+hydrogenations of C-bound intermediates are fast (R10--R12, $\le$0.20\,eV), whereas C--O scission
+of methoxy (R13, 2.43\,eV) and hydrogenation of O\ads{} (R15, 1.25\,eV) are slow. H$_2$ dissociation
+costs 0.80\,eV.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrlr}
+\toprule
+Product & Best route & $\Delta E$ & $\delta E$ & RDS & Rel.\ rate \\
+\midrule
+HCOOH & via HCOO & $-$0.16 & 0.91 & R2 & 0.709 \\
+H$_2$CO & via HCOOH & 0.02 & 0.96 & R16 & 0.283 \\
+CH$_3$OH & via HCOOH & $-$1.31 & 1.13 & R1 & 0.008 \\
+CO & via COOH & 0.32 & 1.29 & R4 & 3$\times$10$^{-4}$ \\
+CH$_4$ & via HCOOH & $-$2.62 & 2.43 & R13 & 3$\times$10$^{-14}$ \\
+\bottomrule
+\end{tabular}
+\caption{Fastest route to each product: overall reaction energy and energetic span $\delta E$ (eV),
+the step that sets the span (RDS), and relative rate at 573\,K.}
+\label{tab:paths}
+\end{table}
+
+\textbf{Product ranking.} Table~\ref{tab:paths} lists the fastest route to each product. The ranking
+at 573\,K is HCOOH $>$ H$_2$CO $>$ CH$_3$OH $\gg$ CO $\gg$ CH$_4$. All C1 products beyond CO are
+reached fastest through formate and formic acid. CO is limited by R4 because COOH\ads{} lies high in
+energy, and methane needs R13.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{heatmap_compare.png}
+\caption{*H adsorption energy on pure Cu(111) (left), with one Cu replaced by Ni (centre), and the
+difference (right; blue = binds more strongly).}
+\label{fig:maps}
+\end{figure*}
+
+\textbf{Adsorption-energy maps.} Replacing one surface Cu by Ni creates a strongly binding *H region
+around the Ni, about 0.4\,eV more stable than on Cu, while sites a few \AA{} away are almost unchanged
+(Figure~\ref{fig:maps}). A ring of six Fe atoms strengthens *H binding over the ring by up to 0.6\,eV
+and weakens it over the Cu atom at its centre.
+
+\textbf{Cost.} The 68 relaxations took 0.18\,h and the 48 NEB bands 2.05\,h (153\,s per band on
+average), about 2.3\,h per surface on one laptop GPU. In the first half of the project the same
+potential gave 815 relaxations over 23 surfaces of Fe, Co, Ni, Cu and Zn at about 6\,s each.
+
+\section{Analysis and Discussion}
+The two qualitative results match established chemistry. The preference for formate over carboxyl
+agrees with DFT studies of Cu \citep{grabow2011methanol,kattel2017cuzno}. The very high barrier to
+break the C--O bond of methoxy explains why Cu does not make methane. The local effect of a single Ni
+atom on *H binding is also physically sensible.
+
+The product shares should not be read as selectivities. Experimentally, Cu catalysts make methanol
+and CO (by the reverse water-gas shift), not free formic acid. The energetic span ignores surface
+coverages and gas pressures, and treats each route independently. Formic acid also comes out high
+because HCOOH\ads{} is only weakly bound, so it desorbs easily in the model instead of reacting on.
+The CO route is likely underestimated: its first step (R3) did not converge, and direct CO$_2$
+dissociation is not in the network.
+
+There is also an internal inconsistency. For R5 and R6, the reaction energy between the NEB end points
+($-$0.48 and $-$1.92\,eV) differs from that between the most stable states ($+$0.01 and
+$-$0.80\,eV). HCOOH\ads{} is physisorbed, and at the end of the band it relaxes into a different
+geometry than at its most stable site. Barriers for steps that involve weakly bound species therefore
+depend on the starting geometry. This supports sampling several configurations per step and keeping
+all of them, not only the minimum.
+
+\section{Limitations and Future Work}
+\textbf{Limitations.} 21 of 48 NEB bands, and 4 of the 16 selected steps (R2, R3, R7, R13), did not
+fully converge; their barriers are upper estimates. Transition states are not checked by vibrational
+analysis, and no zero-point energy or entropy is included. The network lacks direct CO$_2$
+dissociation, the dioxymethylene (H$_2$COO\ads) and COH\ads{} routes, H$_2$CO\ads{}$\to$CH$_2$\ads{}+O\ads,
+and H transfer from OH\ads{} or H$_2$O\ads. Only one ML potential is used, and it has not been checked
+against DFT for these barriers. For Fe it gave adsorption energies 2--4\,eV too strong, so Fe results
+need care.
+
+\textbf{Future work.} (1) Run the same network on Ni, Fe, Co and Zn and compare the predicted ranking
+with known behaviour (Ni $\to$ methane, Cu $\to$ oxygenates). (2) Keep every NEB configuration and
+average over sites instead of keeping the minimum. (3) Replace the energetic span by a steady-state
+microkinetic model with coverages. (4) For alloys, sample many random arrangements of the surface
+atoms instead of one. Model nanoparticles as terraces plus edge sites, weighted by the particle-size
+distribution, so the predicted rate can be compared with experiments on real catalysts. (5) Compare a
+small and a larger ML potential, and different surface-generation algorithms, to see how much the
+predictions depend on them. (6) Train a surrogate model that predicts the product ranking from surface
+descriptors.
+
+\section{Conclusion}
+We built a pipeline that computes a full reaction network on any surface from a list of elementary
+steps, with adsorption energies on every site, NEB barriers from several starting configurations,
+rate constants and a product ranking, in about 2.3\,h per surface on a laptop GPU. On Cu(111) it
+recovers the formate route and the absence of methane. It does not yet reproduce the methanol and CO
+selectivity seen in experiment, which needs a microkinetic model, a more complete network and
+converged barriers. The tool is ready to be applied to more metals and, after validation, to alloys
+and nanoparticles.
+
+\bibliography{references}
+
+\end{document}

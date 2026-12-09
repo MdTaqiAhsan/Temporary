@@ -13,5 +13,9 @@
   7.588876461275147,
   7.588876461275144,
   24.785166734856237
- ]
+ ],
+ "E_slab_stage1": -110.05463085118924,
+ "reslab_correction_eV": 0.0,
+ "reslab_source": "stage-1 slab",
+ "reslab_candidates": 18
 }
